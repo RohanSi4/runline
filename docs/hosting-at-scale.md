@@ -32,6 +32,68 @@ service used about 4.9 GB, and the first request in a tile took 2 to 11 s.
 Per-tile RAM has not been measured yet (step 2 of "What to measure first"),
 so the RAM rows below still use DC's 650 MB.
 
+## Update: `b4` and `b2` measured (November 13 and 21)
+
+Both batches are served from the Oracle VM ([handoff.md](handoff.md) task 4).
+With `b1` that makes three measured batches:
+
+| Batch | Tiles | Tile graphs | MB a tile | VM disk used after |
+|---|---:|---:|---:|---:|
+| `b1` | 906 | about 13.8 GB | 15.2 | not recorded |
+| `b4` | 963 | 13 GB | 13.5 | 56 of 184 GB |
+| `b2` | 945 | 15 GB | 15.9 | 79 of 184 GB |
+| Mean | | | 14.9 | |
+
+`b2` added 23 GB of disk in all (tile graphs plus about 8 GB of pools),
+against 23.9 GB projected at the measured tile size. Both batches' merged
+files already carry the cell index, so no `--add-index` rewrite room is
+needed for batches built with `main`'s pipeline.
+
+RAM grows with hot tiles, not metros. With four metro runs served the
+process held about 16 GB at `RUNLINE_TILE_GRAPHS_CACHE=16` (freed graphs are
+not returned to the system); at 12 it held 8.8 GB after requests in 14 tiles
+across seven metros. More batches do not change that.
+
+### Do the remaining batches fit?
+
+`project_hosting.py --graph-mb-per-tile 14.9`, mid (low-high), with the
+running free space from the 105 GB left after `b2`:
+
+| Next | Disk GB | Free after, mid | Free after, high |
+|---|---:|---:|---:|
+| `b3` | 22.8 (17.3-32.4) | 82 | 73 |
+| `b5` | 26.4 (20.0-38.4) | 56 | 34 |
+| `b6`, then retire the old DC pilot (+6.5) | 31.9 (24.0-45.8) | 30 | -5 |
+| `b7` | 27.6 (20.7-39.1) | 3 | does not fit |
+| `b8` | 27.3 (20.5-38.8) | does not fit | does not fit |
+
+The 105 GB predates the 8 GB swap file added the same day, so the real
+margin is that much smaller. As pickles, the disk runs out at `b7` at mid
+and at `b6` in the high case.
+
+**Compact tiles fix it with no new disk.** The format is merged (#22) but,
+as of the November 21 handoff, not applied on the VM. A compact file is
+2.7x smaller than its pickle, and serving works from the compact file alone
+([compact-tiles.md](compact-tiles.md)). Converting the 46 GB of existing
+pickles (the shared folder's 18 GB, `b4`'s 13 GB, `b2`'s 15 GB) to about
+17 GB and deleting the pickles frees about 29 GB. Converting each new batch
+before it goes live puts the five remaining batches at about 83 GB mid
+(52 GB of pools, 31 GB of compact graphs) against about 126 GB free after
+the conversion. All 50 then fit with about 40 GB to spare at mid; the high
+case still needs a block volume near the end.
+
+Order that keeps a rollback at every step:
+
+1. Archive each batch's pickles off the VM first. They are what the pools'
+   hashes name, and the portal backups under `~/pools/<batch>` hold only
+   pools and plans.
+2. Convert one folder at a time (compact files add about 37% while both
+   exist, so `b2`'s 15 GB folder needs about 6 GB free), restart, and
+   confirm pool hits as in [compact-tiles.md](compact-tiles.md) "Rollout".
+3. Delete that folder's `.pkl.gz` files only after it has served cleanly.
+4. Build each new batch on pickles as today, convert it, and copy only the
+   compact files to the VM.
+
 ## Inputs
 
 Measured on the Oracle VM (`VM.Standard.A1.Flex`, 4 OCPUs, 24 GB RAM,
