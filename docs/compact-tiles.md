@@ -359,6 +359,9 @@ tile drops about 9x.
 
 Paths from [handoff.md](handoff.md) task 4. The service reads tile graphs
 from the shared `~/runline/pools/tile-graphs` (symlinked from both runs).
+Batches `b4` and `b2` keep their own folders (`~/metros/b4/tile-graphs`,
+`~/metros/b2/tile-graphs`); repeat steps 3-7 for each, one folder at a time.
+See [hosting-at-scale.md](hosting-at-scale.md) for the disk this frees.
 
 1. **Deploy the code** (after the PR merges): `git -C ~/runline-main fetch
    origin main && git -C ~/runline-main checkout --detach origin/main`. No

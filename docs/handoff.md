@@ -216,7 +216,7 @@ On November 21 the cache was lowered to 12 (the previous unit is kept as
 batches. A backup is under `~/pools/b2` on the
 portal.
 
-**Compact tile graphs** (branch `compact-tiles`, not deployed): see
+**Compact tile graphs** (merged in #22, not yet applied on the VM): see
 [compact-tiles.md](compact-tiles.md). `scripts/compact_graphs.py <tile-graphs>
 --verify` writes a `<slug>.npz` beside each pickle, about 2.7x smaller.
 It records the pickle's hash, so the existing DC and `b1` pools keep
