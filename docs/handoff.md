@@ -12,9 +12,8 @@ The earlier deployment records below remain as history.
 
 ## Presentation preparation
 
-Integration PR #5 is merged. Presentation work is on
-`codex/presentation-ready` in the `runline-presentation` checkout, tracked by
-PR #6. See [presentation.md](presentation.md) for the demo sequence and
+Integration PR #5 is merged. Presentation work (PR #6, branch
+`codex/presentation-ready`) is merged into `main`. See [presentation.md](presentation.md) for the demo sequence and
 [presentation-release.md](presentation-release.md) for its measured results.
 The rebuilt graph and complete 11,417-pool, 605,206-loop dataset are audited
 and deployed to the capstone URL. All 96 shards finished without failures;
@@ -25,9 +24,8 @@ recorded its migration to main and the indexed DC layout below.
 
 ## Recovery status
 
-Claude's November 10 work is integrated on `codex/resume-runline` in the
-`runline-recovery` checkout. The original five branches and their worktrees
-are preserved. The integration includes upstream `32a7876`, which hosts the existing API
+Claude's November 10 work (branch `codex/resume-runline`) is merged into
+`main`; the separate local worktrees were removed on November 28. The integration includes upstream `32a7876`, which hosts the existing API
 on Oracle. This recovery has not changed the deployed backend.
 
 | Work | Current state |
