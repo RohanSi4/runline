@@ -1,10 +1,12 @@
 \section{Analysis \& Action Plan}
 \label{sec:analysis}
 
-Ten of the eleven criteria are met (Table~\ref{tab:matrix}): US4 and US6
+Eight of the eleven criteria are met (Table~\ref{tab:matrix}): US4 and US6
 only after the fixes of 18 November, and US8 once all three members ran the
-checklist on 30 November. US11, the nice-to-have, is partly met because its
-browser test has not been run in an additional area. This
+checklist on 30 November. Three are partly met because a manual step the
+proposal specifies has not been recorded: a member's own GPX import (US7),
+the team's ten-case nearby-start check (US9), and a browser test in an
+additional area (US11). Their scripted parts all pass. This
 section records how we ranked what validation found and what we decided for
 each finding.
 
@@ -65,12 +67,12 @@ Several limits qualify every conclusion above.
 \item \textbf{Mapped data.} Signals and crossings are counted from
   OpenStreetMap \citep{osmwiki2026signals}, checked against our own labeller
   rather than a field survey, and fewer signals is not the same as safer.
-  Elevation comes from a 90\,m terrain model \citep{copernicus2022dem}, which
+  Elevation comes from a 90\,m digital surface model \citep{copernicus2022dem}, which
   misses short, steep grades.
 \item \textbf{Test conditions.} Production timings come from one network
   path at one time of day, with no concurrent users.
-\item \textbf{No outside users.} No runner outside the team has used
-  RunLine under observation. Whether the tradeoffs, once displayed, actually
+\item \textbf{No outside users.} We did not record an observed session
+  with runners outside the team. Whether the tradeoffs, once displayed, actually
   help someone choose is untested, and so is whether our ranking matches
   what runners prefer.
 \end{itemize}
@@ -87,6 +89,7 @@ Several limits qualify every conclusion above.
 Priority & Finding & Decision & Action & Owner & How we verify \\
 \midrule
 Low & US11: no browser test in an additional area & Planned & Run the browser checklist once in Washington, DC & Krish & Checklist passes with no blocking error \\
+Low & US7, US9: manual checks the proposal specifies not recorded & Planned & A member imports the four GPX files by hand; the team checks the ten nearby-start cases by hand & Krish (US7), all three (US9) & Both recorded in Appendix~\ref{app:checklists} \\
 Low & Search for ``Rotunda'' does not offer the landmark (checklist step 1) & Planned fix: picking a street still works & Rank named landmarks above streets that share the name in place search & Krish & Step 1 passes on rerun \\
 Low & Start-to-finish card shows a score of about 5,000 & Planned fix: confusing, not blocking & Show a comparable score, or none, for start-to-finish routes & Rohan & Step 10 card shows a score on the loop scale \\
 Low & Metros use graphs without crosswalk signals & Deferred: needs a cluster rebuild; metros are a preview & Rebuild with the signal-preserving builder in the cluster batches (\texttt{b2} and \texttt{b4} already use it) & Krish & Signal-node counts and benchmark per metro \\

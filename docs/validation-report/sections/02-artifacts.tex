@@ -28,7 +28,7 @@ phone checklists and the route review by hand on 30 November.
 \toprule
 Method & Procedure / artifact & Outcome recorded \\
 \midrule
-Automated tests & \texttt{pytest} suite and Node tests; run automatically on every change before it is merged & Pass or fail per test; a failing test blocks the merge \\
+Automated tests & \texttt{pytest} suite and Node tests; run automatically on every proposed change & Pass or fail per test, reported on the change before it is merged \\
 Route benchmark & \texttt{scripts/acceptance.py}: 8 fixed public starts $\times$ 4 distances $\times$ 5 preference settings, live and served & Per-request metrics and a pass/fail per criterion, in JSON tied to the graph's hash \\
 Crossing audit & \texttt{scripts/audit\_crossings.py}: independent geometric labels for major-road crossings & Precision and recall of the planner's count; every disagreement plotted and resolved by inspecting the map \\
 Shape and pool checks & \texttt{scripts/shape\_audit.py} (96 routes); \texttt{scripts/compare\_pools.py} (600 requests, seed 7) & Roundness, dead ends, revisits, repetition; pool hit rate and quality against live planning \\
@@ -39,15 +39,14 @@ Manual review & Checklists in Appendix~\ref{app:checklists}: browser walk-throug
 \end{table}
 
 \subsection{Automated tests}
-The suite has 334 Python tests across 31 files and 39 Node tests that load
-the real browser scripts into a sandbox. On 30 November 328 Python tests
-passed and 6 were skipped because they need the graph-building libraries,
-which the serving environment does not install; all 39 Node tests passed. Tests
+On 30 November the automated workflow passed all 354 Python tests and all
+39 Node tests, which load the real browser scripts into a sandbox. Tests
 build small synthetic graphs where the answer can be worked out by hand, for
 example a straight crossing of a major road versus a turn that stays on the
 same side, and also run complete requests on the shipped Charlottesville
-graph. An automated workflow now runs both suites on every change before it
-is merged. We added it during this validation work, after finding that only
+graph. An automated workflow now runs both suites on every proposed change and
+reports failures before it is merged; not merging a failing change is a team
+rule, not something the repository enforces. We added it during this validation work, after finding that only
 the hosting platform's preview build had been checking changes, so a change
 that broke tests could show as passing.
 
@@ -80,8 +79,8 @@ criterion exactly as Table~\ref{tab:criteria} states it:
   trail share is no higher (road) or no lower (trail) than the mixed
   request's. A pair counts for US5 only if the mixed route contains both
   surface types. For US6 the hilly route must have strictly more elevation
-  gain than the flat one. Elevation comes from the Copernicus GLO-90 terrain
-  model \citep{copernicus2022dem}, baked into the graph when it is built.
+  gain than the flat one. Elevation comes from the Copernicus GLO-90 digital
+  surface model \citep{copernicus2022dem}, baked into the graph when it is built.
 \item \textbf{GPX (US7).} Ten routes are sampled across the four distances.
   Each file is parsed and validated against the official GPX~1.1 schema
   \citep{topografix2004gpx}, and its track must be closed and match the
@@ -100,8 +99,8 @@ to the exact map they came from.
 \texttt{scripts/shape\_audit.py} plans 96 routes from a ring of starts and
 records properties that the acceptance criteria do not mention but that make
 a route bad to run: roundness, measured as $4\pi A/L^2$ (the Polsby--Popper
-score \citep{polsby1991third}, where 1 is a circle and below 0.2 is close to
-an out-and-back), whether the route enters a dead end, short revisits, and the
+score \citep{polsby1991third}, where 1 is a circle; we chose 0.2 as the
+cutoff below which a route is close to an out-and-back), whether the route enters a dead end, short revisits, and the
 share of its length that repeats.
 
 \texttt{scripts/audit\_crossings.py} provides independent labels for US3. For

@@ -36,11 +36,11 @@ US3 & Must & Against a distance-only baseline, median signals plus major-road cr
 US4 & Must & Each candidate shows distance error and the major score components, matching the calculated metrics within display rounding. \\
 US5 & Must & Where more than one surface exists, the route moves toward the requested surface relative to the neutral setting in $\geq$75\% of cases. \\
 US6 & Must & The hilly route has more elevation gain than the flat route in $\geq$80\% of paired requests. \\
-US7 & Must & Ten sampled routes produce GPX that parses without error; one route per distance opens in a GPX-compatible application. \\
+US7 & Must & Ten sampled routes produce GPX that parses without error; one route per distance is manually opened or imported in a GPX-compatible application. \\
 US8 & Should & All three team members complete a browser checklist (search, map click, generate, switch, export) without blocking errors. \\
-US9 & Should & With a drive radius set, every suggested start lies within the radius and the comparison shows route score and driving cost; ten cases checked. \\
-US10 & Should & Warm 3 and 5 mile requests: median below 10\,s, 95th percentile below 20\,s. \\
-US11 & Nice & At least one additional area, built with the same pipeline, passes the distance, validity, browser and GPX smoke tests. \\
+US9 & Should & With a drive radius set, every suggested start lies within the radius and the comparison shows route score and driving cost; ten cases manually checked by the team. \\
+US10 & Should & Warm 3 and 5 mile requests in a supported area: median below 10\,s, 95th percentile below 20\,s. \\
+US11 & Nice & At least one additional area, built with the same pipeline, passes the distance, route-validity, browser and GPX smoke tests used for the primary area. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -63,14 +63,17 @@ run.
 As the proposal planned, we ran no study with outside participants: the
 criteria are mostly properties of routes, which a fixed benchmark measures
 more repeatably. No evidence here shows that runners other than ourselves
-find the routes or the score breakdown useful.
+find the routes or the score breakdown useful, and we did not record an
+observed session with runners outside the team.
 
 The evidence covers a specific version of the system. The benchmark measured
 the code as of 16 November \citep{runline2026repo}, and the deployed checks
 measured the production site at \url{https://runline-nine.vercel.app}.
 The first deployed run on 16 November found an older backend in
-production; after it was redeployed on 18 November with every change the
-benchmark measured, the deployed checks were rerun against it
+production. The backend was redeployed on 18 November and the deployed
+checks were rerun against that release; the elevation change described in
+Section~\ref{sec:evidence} was deployed later the same day and is measured
+by the benchmark rerun, not the production rerun
 (Appendix~\ref{app:repro}). Charlottesville is the primary area, served from
 a graph rebuilt in November to keep signalized crosswalks and a complete set
 of precomputed routes. Washington DC, New York, Los Angeles, Atlanta,
