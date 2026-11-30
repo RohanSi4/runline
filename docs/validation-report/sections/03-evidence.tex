@@ -397,8 +397,9 @@ had its nearest map point on a four-node fragment disconnected from the
 street network. The other had no good loop at all, and live planning did
 poorly there too (38\% repeated distance). A fix that retries from the nearest
 connected point and searches a wider ring of cells raised the rate to
-582/600 (97.0\%) with identical results for the earlier hits. It is written
-and tested (pull request \#15) but not yet deployed.
+582/600 (97.0\%) with identical results for the earlier hits. It was merged
+(pull request \#15) and has been live since the 18 November backend
+release; we have not rerun the 600-request check against production since.
 
 \paragraph{Privacy.}
 Reviewing the code for what it stores, we found no database, account or
