@@ -9,20 +9,12 @@ OpenStreetMap walking network \citep{boeing2017osmnx,hagberg2008networkx} with
 a cost function that penalizes mapped traffic signals, major-road crossings,
 repeated segments, the wrong surface and the wrong amount of climbing.
 
-For this report, ``working'' means what our Project Proposal \& Plan
-\citep{runguys2026proposal} said it would mean. The proposal defined success as a
-runner being able to enter a start and a distance, receive several routes that
-stay close to that distance, compare measurable tradeoffs between them, and
-export the one they choose. It turned that goal into eleven user stories with
-numeric acceptance criteria: seven must-haves (US1 to US7), three
-should-haves (US8 to US10) and one nice-to-have (US11). We use those criteria
-unchanged as the definition of ``working'' in this report, because they were
-fixed before most of the system was built and so cannot have been tuned to
-the results. Table~\ref{tab:criteria} restates them. The proposal also set two
-technical questions: whether interruption-aware scoring reduces mapped
-signals and crossings without losing distance accuracy (US3), and whether the
-surface and elevation preferences change the selected routes in the intended
-direction (US5, US6).
+Our Project Proposal \& Plan \citep{runguys2026proposal} defined success
+as a runner getting several loops close to the requested distance, seeing the
+tradeoffs between them, and exporting the one they choose. It set eleven
+acceptance criteria before most of the system was built, so they could not
+have been tuned to the results; Table~\ref{tab:criteria} restates them, and
+we use them unchanged as the definition of ``working''.
 
 Two further expectations came from the proposal's discussion of limits rather
 than from a user story, and we hold the system to them as well. RunLine must
@@ -53,7 +45,7 @@ US11 & Nice & At least one additional area, built with the same pipeline, passes
 \end{tabularx}
 \end{table}
 
-We used five methods to test those criteria. Table~\ref{tab:procedures}
+We combined the methods listed in Table~\ref{tab:procedures}, which
 gives each one's procedure, and Appendix~\ref{app:trace} traces every
 criterion through the method, artifact and evidence behind its verdict.
 Automated tests check the deterministic pieces on known inputs, but cannot
@@ -68,27 +60,20 @@ receives. Manual review by the team covers what scripts cannot judge: whether
 the interface is usable and whether a route looks like one a runner would
 run.
 
-We deliberately did not run a study with outside participants, as the
-proposal stated. Recruiting runners would have required consent procedures
-and handling of participants' locations. Our acceptance criteria are also
-mostly properties of routes, which a fixed benchmark measures more
-repeatably than a small participant group would. The cost is that no
-evidence in this report shows that runners other than ourselves find the
-routes or the score breakdown useful. We return to this gap in
-Sections~\ref{sec:analysis} and~\ref{sec:readiness}.
+As the proposal planned, we ran no study with outside participants: the
+criteria are mostly properties of routes, which a fixed benchmark measures
+more repeatably. No evidence here shows that runners other than ourselves
+find the routes or the score breakdown useful.
 
 The evidence covers a specific version of the system. The benchmark measured
 the code as of 16 November \citep{runline2026repo}, and the deployed checks
 measured the production site at \url{https://runline-nine.vercel.app}.
-During the first deployed run on 16 November, the production backend was
-still the release of 11 November, three changes behind the benchmarked code.
-None of them changed scoring, but one changed how loops are generated in
-rare, degenerate cases. The backend was redeployed on 18 November with every
-change the benchmark measured plus the fixes described in
-Section~\ref{sec:analysis}, and the deployed checks were rerun against it. Charlottesville
-is the primary area. Its graph was rebuilt in November to keep signalized
-crosswalks, and it is served with a complete set of precomputed routes
-(11,417 pools, 605,206 loops). Washington DC, New York, Los Angeles, Atlanta,
+The first deployed run on 16 November found an older backend in
+production; after it was redeployed on 18 November with every change the
+benchmark measured, the deployed checks were rerun against it
+(Appendix~\ref{app:repro}). Charlottesville is the primary area, served from
+a graph rebuilt in November to keep signalized crosswalks and a complete set
+of precomputed routes. Washington DC, New York, Los Angeles, Atlanta,
 Boston and Phoenix are served from a team member's virtual machine and are
 covered only as US11 evidence. Chicago, Houston and Miami went live on the
 same server after the US11 checks were run and are not part of any result
@@ -97,7 +82,7 @@ acting as runners and the course staff. The features covered are loop
 generation, preferences, ranking, the comparison interface, GPX export,
 nearby starts and start-to-finish routes.
 
-We could not validate several things. In-app GPS run recording was added late
+We could not validate several things. In-app GPS run recording \citep{w3c2026geolocation} was added late
 and has only been tested on synthetic location samples, never outdoors on a
 phone. Accessibility was checked only by an automated audit; we did not test
 keyboard-only use or a screen reader. We did not load-test the deployment with concurrent users. Washington,

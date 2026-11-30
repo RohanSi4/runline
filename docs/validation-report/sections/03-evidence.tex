@@ -30,7 +30,7 @@ US7 & 10/10 valid against GPX 1.1 schema & 10/10; 4/4 open in gpx.studio, length
 US8 & \multicolumn{2}{p{0.66\linewidth}}{3 of 3 members by hand on iPhones in Safari: 9/10 each, no blocking error (step 1 failed as written). Agent desktop check 9/10; browser tests 35/35} & \pass \\
 US9 & \multicolumn{2}{l}{19/19 starts in radius; score and drive cost shown (fixed 18 Nov)} & \pass \\
 US10 & Laptop: median 0.33\,s, p95 1.18\,s & Production: median 0.48\,s, p95 1.95\,s; rerun 0.44 / 1.42\,s & \pass \\
-US11 & \multicolumn{2}{l}{6/6 areas: 72/72 requests, 216 valid routes; rerun 71/72} & \pass \\
+US11 & \multicolumn{2}{p{0.66\linewidth}}{6/6 areas: 72/72 requests, 216 valid routes; rerun 71/72. Browser test in an additional area not recorded} & \partmet \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -52,7 +52,7 @@ route's length. Every live request returned at least one pair of routes
 overlapping by 80\% or less (median lowest overlap 0.10). In served mode
 31 of 32 did. The exception returned only two routes, which shared 81.4\% of
 the shorter one. The planner kept both because its own duplicate test
-divides shared length by the \emph{combined} length (0.67, under its 0.70
+divides shared length by the \emph{union} of the two routes' edge lengths (0.67, under its 0.70
 limit). The two measures disagree when routes differ in length, so a pair
 the planner considers distinct can fail the proposal's definition.
 
@@ -63,9 +63,7 @@ Table~\ref{tab:us3} compares it with RunLine. Interruptions are mapped signal
 events plus major-road crossings, counted two ways: by the planner itself
 and by the independent geometric labeller. Both counts fell by more than
 70\%, far past the 20\% bar, while median distance error stayed at 1.45\%
-(the baseline's was 0.61\%). Across all top routes, the total went from 507
-interruptions to 108 by the planner's count, and from 458 to 105 by the
-geometric labels. RunLine had fewer interruptions than the baseline on 28 of
+(the baseline's was 0.61\%). RunLine had fewer interruptions than the baseline on 28 of
 32 requests, the same on 3, and more on 1 (a 3 mile request from the
 north-east ring start).
 
@@ -92,8 +90,7 @@ The trade is visible in the error column. Avoiding interruptions costs
 distance accuracy, most at 3 miles, where there are fewest alternative
 streets. It stays well inside the 5\% limit.
 
-The crossing count deserves its own scrutiny, since US3 is only as good as
-it. On the rebuilt graph, the planner's crossing count agreed with the
+On the rebuilt graph, the planner's crossing count agreed with the
 geometric labels with precision 0.974 and recall 1.000 over 264 matched
 events: seven crossings counted that the labels did not support, and none
 missed. Building the labeller changed the product. Its first version cut a
@@ -117,17 +114,13 @@ US6 initially failed in live mode: on 16 November the hilly route climbed
 more than the flat route in 21 of 32 live pairs (65.6\%), short of 80\%.
 Served, it did in 26 of 32 (81.2\%), passing by a single pair. After the
 18 November change described below it passed in both modes (29/32 live,
-28/32 served). In no pair did the
-hilly route climb \emph{less} than the flat one. Every miss is a tie, where
-both settings returned the same top route. The cause is in the design. The
-elevation preference changes only the final ranking, not the path search, so
-flat and hilly requests choose from the same candidates. It also carries the
-smallest ranking weight (1.5, against 6 for signals and 5 for repetition), so
-once interruptions and shape are accounted for it rarely decides the order.
-In one 3 mile case the hilly ranking still put a 231\,ft route first, ahead
-of alternatives climbing 372 and 414\,ft that also had no interruptions. The
-median top-route gain was 581\,ft flat and 646\,ft hilly: the preference
-works in the intended direction, but weakly.
+28/32 served). On 16 November no pair had the hilly route climbing
+\emph{less} than the flat one: every miss was a tie, where both settings
+returned the same top route. The cause was in the design. The elevation
+preference changed only the final ranking, not the path search, so flat and
+hilly requests chose from the same candidates, and its small ranking weight
+rarely decided the order. The median top-route gain was 581\,ft flat and
+646\,ft hilly: the right direction, but weak.
 
 We changed the design on 18 November. A flat request now pays for
 climbing during the path search itself: each metre of ascent costs as much as
@@ -136,9 +129,11 @@ Balanced and hilly searches are unchanged. We also tried a matching credit for
 climbing on hilly requests, but it doubled the hilly routes that were near
 out-and-backs (9 to 18 of 96) and raised their repetition from 4.6\% to 6.9\%
 without raising their median climb, so we dropped it. Rerunning the same
-acceptance suite on the deployed data, the hilly route now climbs more than
-the flat one in 29 of 32 live pairs (90.6\%) with no ties, and in 28 of 32
-served (87.5\%). The median flat top route fell from 581 to 475\,ft, all 32
+acceptance suite on the deployed data, the hilly route climbs more than the
+flat one in 29 of 32 live pairs (90.6\%) and 28 of 32 served (87.5\%). The
+change removed every live tie but introduced something new: in the other
+three live pairs the flat route now climbs more than the hilly one. The
+median flat top route fell from 581 to 475\,ft, all 32
 flat top routes were within the distance band (31 before), and the shape of
 flat routes did not change. Balanced requests, and therefore US1, US3 and US5,
 gave identical results.
@@ -174,11 +169,8 @@ the selected 3 mile file's length, 5.05\,km (3.14 miles), and its 0\,m climb.}
 
 \subsection{Speed (US10, local part)}
 On a laptop with the map already loaded, warm 3 and 5 mile requests took a
-median of 0.33\,s (95th percentile 1.18\,s) from the live planner and 0.07\,s
-(0.36\,s) when served from precomputed routes. Loading the map took 0.16\,s
-and the first live request 1.19\,s. These numbers isolate the software and
-exclude the network and the hosting platform, which the deployed measurements
-below include.
+median of 0.33\,s (95th percentile 1.18\,s) live and 0.07\,s (0.36\,s) from
+precomputed routes, isolating the software from the network and hosting.
 
 \subsection{Deployed system (US4, US8, US9, US10, US11)}
 We sent about 230 requests to the public site on the evening of 16 November
@@ -257,20 +249,10 @@ do not fail it, but a runner opening the app in a new city meets exactly this
 case.
 
 Almost all of a first request's time is spent loading one map tile into
-memory. On the regional server, rebuilding the largest tile of the
-Atlanta, Boston and Phoenix batch (263{,}000 nodes) from its file took 6--7\,s of the request; reading and
-decompressing it took 0.6\,s. Two changes deployed on 14 November target this. Loading pauses Python's garbage collector, which cut that tile's
-load from 6.7 to 3.8\,s over two runs each. The page also asks the server to
-load a start's tile as soon as the start is set, while the runner is still
-choosing a distance. The deployment script requests routes directly and so
-measures the cold case in Table~\ref{tab:latency}. In a separate check through
-the public site on 14 November, we set a start in a tile no one had used,
-waited six seconds as a runner choosing a distance would, and requested a
-route: four such first requests (Boston, Phoenix, Los Angeles, New York) took
-0.4--1.8\,s. Without pre-loading, first requests at eight other fresh starts
-took 3.7--10.5\,s after the garbage-collector change. These are single
-requests per area, so they show the mechanism works, not its typical
-benefit.
+memory. Two changes deployed on 14 November speed up that load and start it
+as soon as a start is set; in a check through the public site, four first
+requests made after a six-second pause took 0.4--1.8\,s. That is one request
+per area, so it shows the mechanism works, not its typical benefit.
 
 \begin{table}[ht]
 \centering\small
@@ -297,8 +279,11 @@ All areas & 66 & 0.48 & 1.95 & & \\
 We repeated the whole deployed check after redeploying the backend (174
 requests). Charlottesville and Washington answered every request well inside
 the criterion, and over all areas warm 3 and 5 mile requests had a median of
-0.44\,s and a 95th percentile of 1.42\,s, both better than on 16 November, so
-US10 is still met as the proposal defines it. Three metro results were worse,
+0.44\,s and a 95th percentile of 1.42\,s, both better than on 16 November.
+We read US10 as applying to Charlottesville and to all warm requests pooled,
+and on that reading it is met in both runs. Per metro, with six warm requests
+each, the 95th percentile is simply the slowest request, and one area
+exceeded it on the rerun. Three metro results were worse,
 all on the regional server, which the backend release does not change. One
 warm Los Angeles request took 29.0\,s, which alone puts that area's own 95th
 percentile above 20\,s. First requests in a new city took up to 125\,s (New
@@ -314,15 +299,12 @@ $\pm$0.25 mile band, and with a GPX file matching its geometry point for
 point. Between 34 and 36 of each area's 36 routes were within 5\% of the
 target, and all were within 10\%. For all 378 loop routes collected across
 the run, the score we recomputed from each route's metrics matched the API's
-order. The browser half of US11 is covered by the team checklist.
+order. US11 also asks for a browser smoke test in an additional area. Our
+browser checklists were all run in Charlottesville, so that part is not yet
+recorded and US11 is partly met.
 
 \paragraph{Supporting evidence for US8.}
-Scripts confirmed that place search returned suggestions for five public
-names, that picking one moved the start, and that a typed address and a map
-click at the same point produced identical routes. A start-to-finish request
-in Charlottesville returned a correct 3.48 mile path in 1.7\,s. These checks
-support US8 but do not replace the three-person checklist the proposal
-specifies. On 30 November each member ran the checklist by hand on a phone
+On 30 November each member ran the checklist by hand on a phone
 in Safari (Appendix~\ref{app:checklists}): Adithya on an iPhone 16, Krish on
 an iPhone 15 Pro and Rohan on an iPhone 17 Pro. All three got the same
 result: nine of ten steps passed, and step 1 failed because searching
@@ -335,15 +317,33 @@ walkthrough. It also passed nine of ten steps, but its failure was step 6.
 With
 the same start, distance and surface, switching to \emph{hilly} left the top
 route unchanged (325\,ft of climbing) with no notice saying why; only the
-third route changed, from 380 to 484\,ft. This is the residual US6 behaviour
-described above, where the hilly setting only re-ranks, seen from the
-runner's side. The same step passed in all three phone runs, so the problem depends on
-the start and distance rather than appearing on every request. Both runs saw
+third route changed, from 380 to 484\,ft. A likely cause is that hilly
+requests still search the same candidates as balanced ones and only re-rank
+them. The unchanged result did not recur in the three phone runs; we did not
+isolate why. Both runs saw
 the same search result for ``Rotunda'', and in the desktop run a
 start-to-finish route's card showed a score of 5037.06 where loops show
 scores near 3, which reads as an error. With all three members through the checklist and no blocking error, US8 is
 met. The members' runs were all on phones; no member repeated it by hand on
 a desktop browser.
+
+\subsection{Findings outside the acceptance criteria}
+\paragraph{Route shape.}
+The criteria do not mention route shape, but a route can pass all of them and
+still be unpleasant to run. Of the 96 live routes in the default run, 93 were
+within the $\pm$0.25 mile band, 8 had a roundness below 0.2 (close to an
+out-and-back), and 12 repeated more than 10\% of their length. The median
+route repeated 2.2\%. Served routes were cleaner: all 95 were in band, 2 had
+roundness below 0.2 and 4 repeated more than 10\%, because precomputed routes
+that repeat too much are filtered out when they are generated. The separate
+shape audit on the rebuilt graph found no route entering a dead end, but
+three with a short revisit, up from none on the previous graph. In the team's
+route review of twelve production routes (Appendix~\ref{app:checklists}),
+all were continuous, rendered correctly, had no crossing we would refuse and
+showed metrics that matched the map, but all three reviewers flagged the six
+routes that repeated 3.1\% or more of their length for visible backtracking,
+and none of those repeating 2.6\% or less. Our generation filter allows up
+to 10\%, so in this sample it admitted routes we noticed doubling back.
 
 \paragraph{Accessibility.}
 Lighthouse's accessibility audit of the public page scored 96 out of 100 in
@@ -356,14 +356,6 @@ have not checked them. A high automated score shows the absence of common
 mistakes, not that the application is usable without a mouse or with a
 screen reader.
 
-\paragraph{A defect found by the validation tooling.}
-Both of our rehearsal scripts failed against the public site before making a
-route request, while passing against the backend directly. The hosting
-platform's cache for the public \texttt{/api} forwarding route stored the
-place list in whichever compression the first client asked for and served it
-to everyone. Browsers cope; ordinary HTTP clients, including our monitoring,
-do not. Turning off caching on that route fixed it on a preview.
-
 \paragraph{A weak live answer.}
 One 3 mile request from a park start was answered live with three near
 out-and-backs (roundness 0.13), two repeating 23\% of their length. Planning
@@ -372,38 +364,14 @@ such a route, and in none was a rounder in-band route left unshown, so
 excluding them would only return fewer routes. The fix adds a notice
 instead: ``No rounder loop of this length was found from this start''.
 
-\subsection{Findings outside the acceptance criteria}
-\paragraph{Route shape.}
-The criteria do not mention route shape, but a route can pass all of them and
-still be unpleasant to run. Of the 96 live routes in the default run, 93 were
-within the $\pm$0.25 mile band, 8 had a roundness below 0.2 (close to an
-out-and-back), and 12 repeated more than 10\% of their length. The median
-route repeated 2.2\%. Served routes were cleaner: all 95 were in band, 2 had
-roundness below 0.2 and 4 repeated more than 10\%, because precomputed routes
-that repeat too much are filtered out when they are generated. The separate
-shape audit on the rebuilt graph found no route entering a dead end, but
-three with a short revisit, up from none on the previous graph. The team's
-route review (Appendix~\ref{app:checklists}) put a runner's threshold on
-this. Of twelve production routes, all were continuous, rendered correctly,
-had no crossing we would refuse and showed metrics that matched the map, but
-six failed ``no obvious backtracking'': every route that repeated 3.1\% or
-more of its length, and none that repeated 2.6\% or less. Our generation
-filter allows up to 10\%, so it admits routes that runners notice doubling
-back.
-
 \paragraph{Precomputed route coverage.}
 On the 600-request check against the deployed Charlottesville data,
-precomputed routes answered 548 (91.3\%): 184 mixed, 181 road and 183 trail.
-The other 52 were planned live, which took a median of about 1.4\,s on the
-requests we timed, against 64\,ms from precomputed routes. All 52
-came from 7 of the 40 starts. Two of those starts missed on every request. One
-had its nearest map point on a four-node fragment disconnected from the
-street network. The other had no good loop at all, and live planning did
-poorly there too (38\% repeated distance). A fix that retries from the nearest
-connected point and searches a wider ring of cells raised the rate to
-582/600 (97.0\%) with identical results for the earlier hits. It was merged
-and has been live since the 18 November backend
-release; we have not rerun the 600-request check against production since.
+precomputed routes answered 548 (91.3\%); the other 52, all from 7 of the
+40 starts, were planned live in a median of about 1.4\,s against 64\,ms. A
+fix that retries from the nearest connected point and searches a wider ring
+of cells raised the rate to 582/600 (97.0\%) on the benchmark data, with
+identical results for the earlier hits. It has been deployed since
+18 November; verifying the rate in production is still pending.
 
 \paragraph{Privacy.}
 Reviewing the code for what it stores, we found no database, account or
@@ -414,21 +382,9 @@ fell in. Neither is stored by RunLine, but the hosting platforms keep logs.
 Both lines now name the area instead, with tests that fail if a log
 line contains a start's coordinates or cell.
 
-\paragraph{Robustness of the precompute pipeline.}
-Precomputing metro batches exercises the planner at scale, and it found one
-bug. A cluster task in batch \texttt{b2} (Chicago, Houston and Miami) crashed
-with an invalid longitude, blocking the whole batch. When a direction's best
-attempt was a loop only a few metres long, a retry scaled the next attempt by
-target over measured length and placed waypoints thousands of kilometres
-away. We capped the rescale, reproduced the crash in a regression
-test, confirmed the benchmark and shape audit were unchanged, and reran the
-batch, which merged with 850{,}512 precomputed routes.
-
 \paragraph{Map data.}
 Rebuilding the Charlottesville graph to keep signalized crosswalks raised the
 number of signal nodes from 131 to 569, and counted signal events on the
 benchmark rose from 38 to 74. This is not a regression in routing. The old
 graph had dropped the crosswalk signals during simplification, so earlier
-signal counts were undercounts. Of the six other metro areas, Atlanta, Boston
-and Phoenix were built after this fix; Washington, New York and Los Angeles
-still use graphs built before it.
+signal counts were undercounts.
