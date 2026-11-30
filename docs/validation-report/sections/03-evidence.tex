@@ -5,10 +5,8 @@ Table~\ref{tab:matrix} summarizes the result for every acceptance criterion.
 The rest of this section gives the evidence behind each row, then the
 findings from the audits that the criteria do not cover. Unless stated
 otherwise, benchmark figures come from the acceptance run of
-16 November 2026 on code \texttt{61f45cd} (main
-\texttt{f482881} plus the measurement script, no routing changes) and the
-rebuilt Charlottesville graph (hash prefix \texttt{66b524897627167e}), which
-is the graph production serves. The script reports two modes. \emph{Live} is
+16 November 2026 on the code of that date and the rebuilt Charlottesville
+graph, which is the graph production serves. The script reports two modes. \emph{Live} is
 the planner on its own, with precomputed routes switched off. \emph{Served}
 is the path the API actually uses: precomputed routes first, live planning
 if none fit. In the served run, precomputed routes answered 30 of the 32
@@ -188,9 +186,9 @@ We sent about 230 requests to the public site on the evening of 16 November
 time. None returned a server error, and all eight deliberately invalid
 requests (missing start, zero or excessive distance, unsupported area and
 similar) returned an explained 4xx message. The deployed page and script were
-byte-identical to \texttt{main}. After the interface fix described below we
+byte-identical to the tested code. After the interface fix described below we
 reran the display and nearby-start checks on 18 November (68 requests); the
-deployed page again matched \texttt{main}.
+deployed page again matched the tested code.
 
 \paragraph{Displayed values and score components (US4).}
 US4 has two halves, and on 16 November the deployed interface met only the
@@ -202,7 +200,7 @@ scorer combines eight components (distance, signals, major-road crossings,
 surface, elevation, repetition, shape and driving). The interface showed only
 signals as a count, showed distance, surface and elevation indirectly, and did
 not show major-road crossings, repetition, shape, driving, the distance error,
-or any score. The repository history explains how this happened. A line
+or any score. Our change history explains how this happened. A line
 reading ``signals $\cdot$ major crossings $\cdot$ \% repeated'' was added on
 11 November and removed the same day in a change that simplified the
 interface, and the score breakdown the proposal described was never built.
@@ -424,8 +422,7 @@ attempt was a loop only a few metres long, a retry scaled the next attempt by
 target over measured length and placed waypoints thousands of kilometres
 away. We capped the rescale, reproduced the crash in a regression
 test, confirmed the benchmark and shape audit were unchanged, and reran the
-batch, which merged with 850{,}512 precomputed routes; the repository records
-the run details.
+batch, which merged with 850{,}512 precomputed routes.
 
 \paragraph{Map data.}
 Rebuilding the Charlottesville graph to keep signalized crosswalks raised the

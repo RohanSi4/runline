@@ -7,7 +7,7 @@ them. Appendix~\ref{app:repro} lists the exact commands, and
 Appendix~\ref{app:checklists} holds the manual checklists.
 
 The three team members wrote the requirements, chose the benchmark and its
-thresholds, reviewed every change through pull requests, and are responsible
+thresholds, reviewed every change before it was merged, and are responsible
 for the manual checks. Much of the measurement tooling (the benchmark
 harness, the crossing audit, the pool comparison and the acceptance and
 deployment scripts) was written with AI coding assistants (Claude Code and
@@ -34,7 +34,7 @@ Table~\ref{tab:procedures} summarizes each procedure before the detail below.
 \toprule
 Method & Procedure / artifact & Outcome recorded \\
 \midrule
-Automated tests & \texttt{pytest} suite and Node tests; run on every pull request by GitHub Actions & Pass or fail per test; a failing test blocks the merge \\
+Automated tests & \texttt{pytest} suite and Node tests; run automatically on every change before it is merged & Pass or fail per test; a failing test blocks the merge \\
 Route benchmark & \texttt{scripts/acceptance.py}: 8 fixed public starts $\times$ 4 distances $\times$ 5 preference settings, live and served & Per-request metrics and a pass/fail per criterion, in JSON tied to the graph's hash \\
 Crossing audit & \texttt{scripts/audit\_crossings.py}: independent geometric labels for major-road crossings & Precision and recall of the planner's count; every disagreement plotted and resolved by inspecting the map \\
 Shape and pool checks & \texttt{scripts/shape\_audit.py} (96 routes); \texttt{scripts/compare\_pools.py} (600 requests, seed 7) & Roundness, dead ends, revisits, repetition; pool hit rate and quality against live planning \\
@@ -50,8 +50,9 @@ real browser scripts into a sandbox; the repository lists them by area. Tests
 build small synthetic graphs where the answer can be worked out by hand, for
 example a straight crossing of a major road versus a turn that stays on the
 same side, and also run complete requests on the shipped Charlottesville
-graph. A GitHub Actions workflow now runs both suites on every pull request. We added it during this validation work, after finding that only
-Vercel's preview build had been checking pull requests, so a pull request
+graph. An automated workflow now runs both suites on every change before it
+is merged. We added it during this validation work, after finding that only
+the hosting platform's preview build had been checking changes, so a change
 that broke tests could show as passing.
 
 \subsection{Route benchmark and acceptance script}
