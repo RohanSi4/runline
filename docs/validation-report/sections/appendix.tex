@@ -122,47 +122,49 @@ Distance & Application & Track appears & Distance within 2\% & Start meets finis
 \end{center}
 
 \subsection{Route review}
-Each member independently marks twelve benchmark routes (three starts
-$\times$ four distances, routes listed in the acceptance output) on five
-questions: (1) the route is continuous; (2) it has no obvious backtracking;
-(3) it has no crossing a runner would refuse; (4) it renders correctly on the
-map; (5) the displayed metrics agree with what the map shows. Disagreements
-are discussed and the agreed outcome recorded.
+Each member independently marks twelve routes: (1)~continuous; (2)~no
+obvious backtracking; (3)~no crossing a runner would refuse; (4)~renders
+correctly; (5)~metrics agree with the map. The benchmark's ring starts have
+no public names, so we used three starts from the app's place search, at 3,
+5, 8 and 12 miles with default settings: the top production route for each,
+fetched 30 November and shown on its own page with the card's metrics and
+repeated stretches highlighted. All three members gave the same answers.
 
-\section{Detailed results}
-\label{app:results}
-
-\paragraph{US11 per area.} Routes within 5\% of target out of 36 (12 requests
-at 3, 5 and 8 miles, three routes each). All 216 were closed, within the
-$\pm$0.25 mile band and within 10\%, with matching GPX.
-
-\begin{center}\small
-\begin{tabular}{@{}l r l@{}}
+\begin{center}\footnotesize
+\begin{tabular}{@{}l r c c c c c r@{}}
 \toprule
-Area & Within 5\% & Answered from \\
+Start & Miles & Q1 & Q2 & Q3 & Q4 & Q5 & Repeated \% \\
 \midrule
-Washington, DC & 36/36 & precomputed \\
-New York & 35/36 & 4 of 12 precomputed, 8 live \\
-Los Angeles & 36/36 & precomputed \\
-Atlanta & 34/36 & precomputed \\
-Boston & 35/36 & precomputed \\
-Phoenix & 34/36 & precomputed \\
+Rotunda Drive & 3 & Y & Y & Y & Y & Y & 0.5 \\
+Rotunda Drive & 5 & Y & Y & Y & Y & Y & 2.6 \\
+Rotunda Drive & 8 & Y & Y & Y & Y & Y & 0.2 \\
+Rotunda Drive & 12 & Y & Y & Y & Y & Y & 0.3 \\
+East Main Street & 3 & Y & Y & Y & Y & Y & 0.0 \\
+East Main Street & 5 & Y & N & Y & Y & Y & 7.7 \\
+East Main Street & 8 & Y & N & Y & Y & Y & 3.1 \\
+East Main Street & 12 & Y & Y & Y & Y & Y & 0.9 \\
+McIntire Park & 3 & Y & N & Y & Y & Y & 8.8$^\ast$ \\
+McIntire Park & 5 & Y & N & Y & Y & Y & 8.2 \\
+McIntire Park & 8 & Y & N & Y & Y & Y & 3.7 \\
+McIntire Park & 12 & Y & N & Y & Y & Y & 3.7 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{US6 ties (live).} The eleven pairs where flat and hilly returned
-the same top route: ring\_060 5\,mi; ring\_120 3 and 12\,mi; ring\_180 3, 5, 8
-and 12\,mi; ring\_240 5, 8 and 12\,mi; ring\_300 3\,mi. No pair had the hilly
-route climbing less. After the 18 November fix (\#38) no pair tied; in three
-the flat route climbed more (ring\_120 3\,mi, 355 vs 231\,ft; ring\_240 8\,mi,
-868 vs 728\,ft) or the same (ring\_300 3\,mi, 231\,ft).
+\noindent\footnotesize Repeated \% is the route card's own figure.
+$^\ast$Planned live and shown with the ``no rounder loop'' notice; the other
+eleven came from precomputed routes.\normalsize
 
-\paragraph{Completed low-priority fixes.} Two low-priority findings were
-fixed and verified during validation and are no longer open actions. The
-public site's \texttt{/api} forwarding route cached the place list in one
-encoding for every client, which broke non-browser clients; caching on that
-route was turned off (\#34), and each encoding was correct on a preview.
-Reported drive distances could be shorter than the straight line because they
-omitted the legs onto the road network; those legs are now added (\#33), and
-none of 37,061 park--start pairs is below the straight line.
+\section{Detailed results}
+\label{app:results}
+
+\paragraph{US11 per area.} Routes within 5\% of target, out of 36 (12
+requests at 3, 5 and 8 miles, three routes each): Washington 36, New York 35,
+Los Angeles 36, Atlanta 34, Boston 35, Phoenix 34. All 216 were closed,
+within the $\pm$0.25 mile band and within 10\%, with matching GPX. Every area
+answered from precomputed routes except New York (4 of 12; 8 planned live).
+
+\paragraph{US6 ties (live).} Before the 18 November fix (\#38), eleven pairs
+tied and none had the hilly route climbing less. After it no pair tied; in
+three the flat route climbed as much or more (ring\_120 3\,mi, ring\_240
+8\,mi, ring\_300 3\,mi).
