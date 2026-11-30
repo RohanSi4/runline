@@ -26,7 +26,7 @@ US3 & Median interruptions 14 $\rightarrow$ 4 ($-$71\%); error 1.45\% & 14 $\rig
 US4 & \multicolumn{2}{l}{Values match API (0 of 3,969 differ); all 8 components shown (fixed 18 Nov)} & \pass \\
 US5 & 61/64 toward, 1 tie (96.9\% with ties) & 63/64 (98.4\%) & \pass \\
 US6 & 21/32 (65.6\%) $\rightarrow$ 29/32 (90.6\%) after fix & 26/32 (81.2\%); 28/32 on rerun & \pass \\
-US7 & 10/10 valid against GPX 1.1 schema & 10/10; 4/4 imports in gpx.studio by the AI agent; member's manual import not recorded & \partmet \\
+US7 & 10/10 valid against GPX 1.1 schema & 10/10; 4/4 imported by hand in gpx.studio by Krish (30 Nov) & \pass \\
 US8 & \multicolumn{2}{p{0.66\linewidth}}{3 of 3 members by hand on iPhones in Safari: 9/10 each, no blocking error (step 1 failed as written). Agent desktop check 9/10; browser tests 35/35} & \pass \\
 US9 & \multicolumn{2}{p{0.66\linewidth}}{Scripted: 19/19 starts in radius in ten cases; score and drive cost shown (fixed 18 Nov). Team's manual ten-case check not recorded} & \partmet \\
 US10 & Laptop: median 0.33\,s, p95 1.18\,s & Pooled: 0.48 / 1.95\,s; rerun 0.44 / 1.42\,s (LA p95 over on rerun) & \pass \\
@@ -148,24 +148,22 @@ nearly circular, since the reported distance is computed from the same points
 the file contains. It shows that no points were lost or duplicated, not that
 the distance itself is right.
 
-For the second half of US7 we took the top production route from the
-Rotunda at 3, 5, 8 and 12 miles on 21 November and opened all four files in
-gpx.studio, a browser GPX editor that reads files locally
-(Figure~\ref{fig:gpx}, Appendix~\ref{app:checklists}). Every track appeared
-as a closed loop starting at the Rotunda, and gpx.studio's length matched
-RunLine's within 0.1\% (for example 19.48\,km, or 12.104 miles, against
-12.107). These imports were performed by the AI browser agent under Krish's
-direction. The proposal asks for a manual import, which no member has
-recorded, so US7 is partly met. The import also showed something our own checks had
-not: gpx.studio displayed 0\,m of climbing for all four files, because RunLine's
-GPX points carry no elevation. A watch or app that reads the file will not
+For the second half of US7, on 30 November we saved the top production
+route from the Rotunda at 3, 5, 8 and 12 miles (the same file the app's
+download button gives) and Krish imported each by hand into gpx.studio, a
+browser GPX editor that reads files locally (Appendix~\ref{app:checklists}).
+All four tracks appeared, closed at the start, and were within 2\% of
+RunLine's length, so US7 is met. An earlier import of the same kind, run by
+the AI browser agent on 21 November (Figure~\ref{fig:gpx}), had shown
+something our own checks had not: gpx.studio displayed 0\,m of climbing for
+all four files, because RunLine's GPX points carry no elevation. A watch or app that reads the file will not
 see the climb RunLine displays.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.8\linewidth]{figures/gpx-studio-import.jpg}
 \caption{US7: the 3, 5, 8 and 12 mile routes from the Rotunda opened in
-gpx.studio (21 November). Each file loads as a closed loop; the panel shows
+gpx.studio by the AI agent (21 November). Each file loads as a closed loop; the panel shows
 the selected 3 mile file's length, 5.05\,km (3.14 miles), and its 0\,m climb.}
 \label{fig:gpx}
 \end{figure}
