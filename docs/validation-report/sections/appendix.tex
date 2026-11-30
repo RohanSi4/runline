@@ -5,7 +5,7 @@ Each row follows one acceptance criterion, or one expectation from the
 proposal, from the method that tested it to the evidence and the decision.
 ``Live'' and ``served'' are defined in Section~\ref{sec:evidence}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering\footnotesize
 \caption{Criterion $\rightarrow$ method $\rightarrow$ artifact $\rightarrow$ evidence $\rightarrow$ status and follow-up.}
 \label{tab:trace}
@@ -20,7 +20,7 @@ US4 & Deployed validation & \texttt{validate\_deployed.py}, \texttt{ui\_display\
 US5 & Route benchmark & \texttt{acceptance.py} paired surfaces & Table~\ref{tab:matrix}, \S3.3 & \pass & None \\
 US6 & Route benchmark & \texttt{acceptance.py} paired elevation & \S3.3, Appendix~\ref{app:results} & \pass & Fixed (\#38); rerun 90.6\% \\
 US7 & Benchmark; manual & \texttt{acceptance.py} + \texttt{xmllint}; gpx.studio import & \S3.4, Figure~\ref{fig:gpx} & \pass & Add elevation to GPX (backlog) \\
-US8 & Manual; automated & Browser checklist; Node tests & \S3.6, Appendix~\ref{app:checklists} & \pending & Two members and phone runs; hilly notice \\
+US8 & Manual; automated & Browser checklist; Node tests & \S3.6, Appendix~\ref{app:checklists} & \partmet & Two members' runs; hilly notice \\
 US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases & \S3.6 & \pass & Fixed (\#29, \#33) \\
 US10 & Benchmark; deployed & \texttt{acceptance.py}; \texttt{validate\_deployed.py} & Table~\ref{tab:latency}, \S3.5--3.6 & \pass & First requests: \#24, \#25, \#22 \\
 US11 & Deployed validation & \texttt{validate\_deployed.py} metro smoke & \S3.6, Appendix~\ref{app:results} & \pass & Rebuild older metro graphs \\
@@ -71,42 +71,41 @@ Each member runs this once on a desktop browser and once on a phone, at
 (pass), F (fail, with a note) or N/A.
 
 \begin{table}[ht]
-\centering\small
-\begin{tabularx}{\linewidth}{@{}r Y c c c@{}}
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}r Y c c c c@{}}
 \toprule
-\# & Step & Adithya & Krish (agent) & Rohan \\
+\# & Step & Adithya & \shortstack{Krish\\(phone)} & \shortstack{Krish\\(agent)} & Rohan \\
 \midrule
-1 & Search for ``Rotunda'' and pick the suggestion; the pin moves there. & & P$^a$ & \\
-2 & Click elsewhere on the map; the start moves to the click. & & P & \\
-3 & Request 5 miles, mixed, balanced; routes appear without an error. & & P & \\
-4 & Switch between the route cards; the map highlights the chosen route. & & P & \\
-5 & Change surface to trail and regenerate; the results change or a notice explains why not. & & P & \\
-6 & Change elevation to hilly and regenerate; the climb shown changes or a notice explains why not. & & F$^b$ & \\
-7 & Download GPX for the selected route; a file is saved. & & P$^c$ & \\
-8 & Enter an invalid distance (0 or blank); an explained error appears. & & P & \\
-9 & Choose a start outside the supported areas; an explained error appears. & & P & \\
-10 & Use Start $\rightarrow$ finish with two points in Charlottesville; a one-way route appears. & & P$^d$ & \\
+1 & Search for ``Rotunda'' and pick the suggestion; the pin moves there. & & F$^e$ & P$^a$ & \\
+2 & Click elsewhere on the map; the start moves to the click. & & P & P & \\
+3 & Request 5 miles, mixed, balanced; routes appear without an error. & & P & P & \\
+4 & Switch between the route cards; the map highlights the chosen route. & & P & P & \\
+5 & Change surface to trail and regenerate; the results change or a notice explains why not. & & P & P & \\
+6 & Change elevation to hilly and regenerate; the climb shown changes or a notice explains why not. & & P & F$^b$ & \\
+7 & Download GPX for the selected route; a file is saved. & & P & P$^c$ & \\
+8 & Enter an invalid distance (0 or blank); an explained error appears. & & P & P & \\
+9 & Choose a start outside the supported areas; an explained error appears. & & P & P & \\
+10 & Use Start $\rightarrow$ finish with two points in Charlottesville; a one-way route appears. & & P & P$^d$ & \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\noindent\footnotesize Krish's column: desktop Chrome, 21 November 2026, run by
-an AI browser agent in Krish's browser at his direction. Phone runs not yet
-done. (a)~``Rotunda'' suggested Rotunda Alley and Rotunda Drive, not the
-landmark; Rotunda Drive moved the start. (b)~Hilly left the top route
+\noindent\footnotesize Krish (phone): run by hand by Krish on an iPhone 15 Pro
+in Safari, 30 November 2026. (e)~Searching ``Rotunda'' showed only Rotunda
+Alley and Rotunda Drive, not the landmark. Krish (agent): desktop Chrome,
+21 November 2026, run by an AI browser agent in Krish's browser at his
+direction; supporting evidence, not a member's walkthrough. (a)~Same suggestions as (e); Rotunda Drive moved the start. (b)~Hilly left the top route
 unchanged at 325\,ft with no notice; route~3 changed from 380 to 484\,ft.
 (c)~Chrome received the 21\,KB GPX file; this browser asks where to save each
 download, so the final save was left to Krish. (d)~A 2.71 mile one-way route
 appeared; its card showed a score of 5037.06.\normalsize
 
 \subsection{US7 GPX import}
-For one route at each of 3, 5, 8 and 12 miles, import the downloaded file into
-an outside application that the tester already uses (for example Garmin
-Connect, Strava or gpx.studio; record which), and record whether the track
-appears, whether its distance matches RunLine's within 2\%, and whether start
-and finish meet. Use only public starts. Recorded 21 November 2026 by the
-same agent run as above, using the top production route from the Rotunda at
-each distance.
+For one route at each of 3, 5, 8 and 12 miles, import the file into an outside
+GPX application and record whether the track appears, whether its distance
+is within 2\% of RunLine's, and whether start and finish meet. Recorded
+21 November 2026 by the agent run above, using the top production route from
+the Rotunda at each distance.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}l l l l Y@{}}
@@ -166,7 +165,3 @@ route was turned off (\#34), and each encoding was correct on a preview.
 Reported drive distances could be shorter than the straight line because they
 omitted the legs onto the road network; those legs are now added (\#33), and
 none of 37,061 park--start pairs is below the straight line.
-
-\paragraph{Manual checklists.} The US8 checklist and GPX import record are in
-Appendix~\ref{app:checklists}; the route review has not been recorded yet. Any step marked F is added to
-Table~\ref{tab:actions} with an owner and a check.

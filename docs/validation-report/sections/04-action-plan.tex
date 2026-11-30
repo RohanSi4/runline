@@ -2,7 +2,7 @@
 \label{sec:analysis}
 
 All seven must-haves are met (Table~\ref{tab:matrix}); two of them, US4 and
-US6, only after the fixes of 18 November. US8 is the one open criterion. This
+US6, only after the fixes of 18 November. US8 is the one criterion not fully met. This
 section records how we ranked what validation found and what we decided for
 each finding.
 
@@ -39,7 +39,7 @@ Priority & Finding & Decision & Action & Owner & How we verify \\
 High & US4: crossings, repetition, distance error and score not shown & Completed fix (\#29) & Restored crossings; added distance off target, repetition and score to each card and an expandable score breakdown & Rohan & Deployed rerun 18 Nov: 3,969 values, 0 mismatches, 8/8 components shown \\
 High & US9: drive cost and score not shown & Completed fix (\#29) & Show driving distance and score on alternative-start cards and in the panel & Rohan & Ten-case rerun 18 Nov: both shown, 19/19 in radius \\
 High & US6: hilly often ties flat & Completed fix, deployed (\#38) & Flat requests pay for climbing in the path search; a hilly credit was tried and dropped & Rohan & \texttt{acceptance.py}: US6 90.6\% live, 87.5\% served; US1, US3, US5 unchanged \\
-High & US8: two members' checklist runs and all phone runs not recorded & Planned, before submission & Adithya and Rohan run Appendix~\ref{app:checklists} on desktop and phone; Krish repeats it on a phone & All three & Completed columns in Appendix~\ref{app:checklists}; any F becomes a new row here \\
+High & US8: Adithya's and Rohan's checklist runs not recorded & Planned & Adithya and Rohan run Appendix~\ref{app:checklists} by hand (Krish's phone run done 30 Nov) & Adithya, Rohan & Completed columns in Appendix~\ref{app:checklists}; any F becomes a new row here \\
 High & Hilly can leave the top route unchanged with no explanation (checklist step 6) & Planned fix & Show a notice when the hilly top route equals the balanced one, as for doubled-back routes (\#32) & Rohan & Step 6 passes on rerun; US6 acceptance unchanged \\
 Medium & Production backend behind \texttt{main}; manual deploys & Completed fix, deployed & Release script (\#18, \#35, \#39) that refuses a candidate reporting another commit; backend on \texttt{62e37f5} since 18 Nov & Rohan & \texttt{/api/version} equals the release commit; release checks pass on both public URLs \\
 Medium & Precomputed routes miss 8.7\% of requests & Completed fix, deployed & Retry from the connected network and a wider ring (\#15) & Rohan & 600-request check $\geq$97\% after deploy \\
@@ -92,6 +92,7 @@ Several limits qualify every conclusion above.
 \toprule
 Priority & Finding & Decision & Action & Owner & How we verify \\
 \midrule
+Low & Search for ``Rotunda'' does not offer the landmark (checklist step 1) & Planned fix & Rank named landmarks above streets that share the name in place search & Krish & Step 1 passes on rerun \\
 Low & Start-to-finish card shows a score of about 5,000 & Planned fix & Show a comparable score, or none, for start-to-finish routes & Rohan & Step 10 card shows a score on the loop scale \\
 Low & Metros use graphs without crosswalk signals & Deferred & Rebuild with the signal-preserving builder in the cluster batches (\texttt{b2} and \texttt{b4} already use it) & Krish & Signal-node counts and benchmark per metro \\
 Low & US1 5\% rule vs.\ the $\pm$0.25 mile band & Explicit decision & Keep the band; the 3 mile misses are deliberate trades for fewer interruptions & Rohan & Report both measures \\
