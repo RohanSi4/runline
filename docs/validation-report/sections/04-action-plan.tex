@@ -1,9 +1,12 @@
 \section{Analysis \& Action Plan}
 \label{sec:analysis}
 
-Every criterion is met (Table~\ref{tab:matrix}): US4 and US6 only after the
-fixes of 18 November, and US8 once all three members ran the checklist on
-30 November. This
+Eight of the eleven criteria are met (Table~\ref{tab:matrix}): US4 and US6
+only after the fixes of 18 November, and US8 once all three members ran the
+checklist on 30 November. Three are partly met because a manual step the
+proposal specifies has not been recorded: a member's own GPX import (US7),
+the team's ten-case nearby-start check (US9), and a browser test in an
+additional area (US11). Their scripted parts all pass. This
 section records how we ranked what validation found and what we decided for
 each finding.
 
@@ -18,10 +21,8 @@ Deployment issues followed, because several fixes were written but not live;
 the backend was redeployed on 18 November. Map-data and scaling issues rank lower. They are
 real, but they mostly affect the metros beyond our primary area.
 
-Tables~\ref{tab:actions} and~\ref{tab:actions-low} record a decision for each important finding. Owners
-follow the areas of responsibility in our proposal: the interface for
-Adithya, data, performance and deployment for Krish, and routing and scoring
-for Rohan. Each item names how we will check that it worked. In every case
+Tables~\ref{tab:actions} and~\ref{tab:actions-low} record a decision for each important finding. Each owner is
+the member who made, or will make, the change. Each item names how we will check that it worked. In every case
 the check reruns the same script that found the problem, so a fix is not
 counted until the measurement that failed passes. Priority follows the
 ranking above: \emph{High} breaks a must-have or affects every runner,
@@ -41,17 +42,16 @@ High & US4: crossings, repetition, distance error and score not shown & Complete
 High & US9: drive cost and score not shown & Completed fix & Show driving distance and score on alternative-start cards and in the panel & Rohan & Ten-case rerun 18 Nov: both shown, 19/19 in radius \\
 High & US6: hilly often ties flat & Completed fix, deployed & Flat requests pay for climbing in the path search; a hilly credit was tried and dropped & Rohan & \texttt{acceptance.py}: US6 90.6\% live, 87.5\% served; US1, US3, US5 unchanged \\
 High & US8: members' checklist runs not recorded & Completed 30 Nov & All three ran Appendix~\ref{app:checklists} by hand on phones & All three & 9/10 each, no blocking error; step 1 failure added as a new row \\
-High & Hilly can leave the top route unchanged with no explanation (checklist step 6) & Planned fix & Show a notice when the hilly top route equals the balanced one, as for doubled-back routes & Rohan & Step 6 passes on rerun; US6 acceptance unchanged \\
+High & Hilly can leave the top route unchanged with no explanation (checklist step 6) & Planned fix: a runner sees it & Show a notice when the hilly top route equals the balanced one, as for doubled-back routes & Rohan & Step 6 passes on rerun; US6 acceptance unchanged \\
 Medium & Production backend behind the tested code; manual deploys & Completed fix, deployed & Release script that refuses a backend reporting a different version; current release live since 18 Nov & Rohan & Production reports the released version; release checks pass on both public URLs \\
-Medium & Precomputed routes miss 8.7\% of requests & Completed fix, deployed & Retry from the connected network and a wider ring & Rohan & 600-request check $\geq$97\% after deploy \\
-Medium & Route review: 6 of 12 routes visibly double back, all repeating 3.1--8.8\% & Planned fix & Lower the precomputed routes' repetition limit from 10\% toward 3\% where an alternative exists & Rohan & Rerun the route review and \texttt{compare\_pools.py}: hit rate within 1 point \\
+Medium & Precomputed routes miss 8.7\% of requests & Deployed; production check pending & Retry from the connected network and a wider ring & Rohan & Benchmark data 582/600 (97\%); rerun the 600-request check in production \\
+Medium & Route review: 6 of 12 routes visibly double back, all repeating 3.1--8.8\% & Planned fix: half the reviewed routes failed & Lower the precomputed routes' repetition limit from 10\% toward 3\% where an alternative exists & Rohan & Rerun the route review and \texttt{compare\_pools.py}: hit rate within 1 point \\
 Medium & Live answers can be all slivers or repeat 23\% & Completed fix, deployed & Notice when shown routes double back; exclusion dropped, since no answer had a rounder alternative & Rohan & 48 park starts: identical routes, notice on the 12 affected answers \\
-Medium & First request in a new city 4--23\,s & Partly fixed, deployed; rest in backlog & Pause garbage collection while loading; pre-load the tile when a start is set. Compact tile format merged, not yet deployed & Krish & Pre-loaded first requests 0.4--1.8\,s (14 Nov); rerun after compact tiles ship \\
-Medium & One precompute task crashed on a degenerate retry, blocking batch \texttt{b2} & Completed fix & Cap the waypoint rescale; allow a merge across a checked code version & Krish & Regression test; benchmark and shape audit unchanged; \texttt{b2} merged (850,512 pools) \\
+Medium & First request in a new city 4--23\,s; one New York request 125\,s on the 18 Nov rerun & Partly fixed, deployed; rest in backlog, as it needs a server redeploy & Pause garbage collection while loading; pre-load the tile when a start is set. Compact tile format merged, not yet deployed & Krish & Pre-loaded first requests 0.4--1.8\,s (14 Nov); rerun after compact tiles ship \\
 Medium & Start locations written to logs & Completed fix, deployed & Log the area name instead of coordinates or cells & Rohan & Tests fail if a log line contains a start's coordinates or cell \\
 Medium & Tests did not catch removed UI fields; no automated test runs & Completed fix & Tests run on every change before merging; browser tests now assert the US4 and US9 fields are present & Rohan & Automated tests block a change that removes a required field \\
-Medium & Accessibility: start pin has no accessible name; manual items unchecked & Planned fix & Give the map marker a name (or make it non-interactive); keyboard-only and screen-reader pass of the checklist & Adithya & Lighthouse: 0 failed audits; manual pass recorded \\
-Medium & GPX files carry no elevation, so apps show 0 climb & Backlog & Write each point's elevation into the GPX & Krish & gpx.studio shows climb matching RunLine's within the terrain model's precision \\
+Medium & Accessibility: start pin has no accessible name; manual items unchecked & Planned fix: only failed audit &  Give the map marker a name (or make it non-interactive); keyboard-only and screen-reader pass of the checklist & Adithya & Lighthouse: 0 failed audits; manual pass recorded \\
+Medium & GPX files carry no elevation, so apps show 0 climb & Backlog: outside every criterion & Write each point's elevation into the GPX & Krish & gpx.studio shows climb matching RunLine's within the terrain model's precision \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -67,12 +67,12 @@ Several limits qualify every conclusion above.
 \item \textbf{Mapped data.} Signals and crossings are counted from
   OpenStreetMap \citep{osmwiki2026signals}, checked against our own labeller
   rather than a field survey, and fewer signals is not the same as safer.
-  Elevation comes from a 90\,m terrain model \citep{copernicus2022dem}, which
+  Elevation comes from a 90\,m digital surface model \citep{copernicus2022dem}, which
   misses short, steep grades.
 \item \textbf{Test conditions.} Production timings come from one network
   path at one time of day, with no concurrent users.
-\item \textbf{No outside users.} No runner outside the team has used
-  RunLine under observation. Whether the tradeoffs, once displayed, actually
+\item \textbf{No outside users.} We did not record an observed session
+  with runners outside the team. Whether the tradeoffs, once displayed, actually
   help someone choose is untested, and so is whether our ranking matches
   what runners prefer.
 \end{itemize}
@@ -88,11 +88,13 @@ Several limits qualify every conclusion above.
 \toprule
 Priority & Finding & Decision & Action & Owner & How we verify \\
 \midrule
-Low & Search for ``Rotunda'' does not offer the landmark (checklist step 1) & Planned fix & Rank named landmarks above streets that share the name in place search & Krish & Step 1 passes on rerun \\
-Low & Start-to-finish card shows a score of about 5,000 & Planned fix & Show a comparable score, or none, for start-to-finish routes & Rohan & Step 10 card shows a score on the loop scale \\
-Low & Metros use graphs without crosswalk signals & Deferred & Rebuild with the signal-preserving builder in the cluster batches (\texttt{b2} and \texttt{b4} already use it) & Krish & Signal-node counts and benchmark per metro \\
+Low & US11: no browser test in an additional area & Planned & Run the browser checklist once in Washington, DC & Krish & Checklist passes with no blocking error \\
+Low & US7, US9: manual checks the proposal specifies not recorded & Planned & A member imports the four GPX files by hand; the team checks the ten nearby-start cases by hand & Krish (US7), all three (US9) & Both recorded in Appendix~\ref{app:checklists} \\
+Low & Search for ``Rotunda'' does not offer the landmark (checklist step 1) & Planned fix: picking a street still works & Rank named landmarks above streets that share the name in place search & Krish & Step 1 passes on rerun \\
+Low & Start-to-finish card shows a score of about 5,000 & Planned fix: confusing, not blocking & Show a comparable score, or none, for start-to-finish routes & Rohan & Step 10 card shows a score on the loop scale \\
+Low & Metros use graphs without crosswalk signals & Deferred: needs a cluster rebuild; metros are a preview & Rebuild with the signal-preserving builder in the cluster batches (\texttt{b2} and \texttt{b4} already use it) & Krish & Signal-node counts and benchmark per metro \\
 Low & US1 5\% rule vs.\ the $\pm$0.25 mile band & Explicit decision & Keep the band; the 3 mile misses are deliberate trades for fewer interruptions & Rohan & Report both measures \\
-Low & US2 overlap definition differs from the code & Backlog & Align the duplicate test with the shorter-route measure & Rohan & US2 served rerun \\
+Low & US2 overlap definition differs from the code & Backlog: 1 of 32 requests; US2 passes & Align the duplicate test with the shorter-route measure & Rohan & US2 served rerun \\
 \bottomrule
 \end{tabularx}
 \end{table}
