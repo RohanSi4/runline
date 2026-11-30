@@ -385,7 +385,14 @@ route repeated 2.2\%. Served routes were cleaner: all 95 were in band, 2 had
 roundness below 0.2 and 4 repeated more than 10\%, because precomputed routes
 that repeat too much are filtered out when they are generated. The separate
 shape audit on the rebuilt graph found no route entering a dead end, but
-three with a short revisit, up from none on the previous graph.
+three with a short revisit, up from none on the previous graph. The team's
+route review (Appendix~\ref{app:checklists}) put a runner's threshold on
+this. Of twelve production routes, all were continuous, rendered correctly,
+had no crossing we would refuse and showed metrics that matched the map, but
+six failed ``no obvious backtracking'': every route that repeated 3.1\% or
+more of its length, and none that repeated 2.6\% or less. Our generation
+filter allows up to 10\%, so it admits routes that runners notice doubling
+back.
 
 \paragraph{Precomputed route coverage.}
 On the 600-request check against the deployed Charlottesville data,
