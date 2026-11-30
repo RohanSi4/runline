@@ -16,15 +16,15 @@ ID & Method & Artifact & Evidence & Status & Follow-up \\
 US1 & Route benchmark & \texttt{acceptance.py}, 32 requests & Table~\ref{tab:matrix}, \S3.1 & \pass & Keep band (Table~\ref{tab:actions}) \\
 US2 & Route benchmark & \texttt{acceptance.py} overlap & Table~\ref{tab:matrix}, \S3.1 & \pass & Align duplicate test (backlog) \\
 US3 & Benchmark; crossing audit & \texttt{acceptance.py} baseline; \texttt{audit\_crossings.py} & Table~\ref{tab:us3}, \S3.2 & \pass & Side-road crossing rule added \\
-US4 & Deployed validation & \texttt{validate\_deployed.py}, \texttt{ui\_display\_check.mjs} & \S3.6, Figure~\ref{fig:app} & \pass & Fixed (\#29); tests assert fields \\
+US4 & Deployed validation & \texttt{validate\_deployed.py}, \texttt{ui\_display\_check.mjs} & \S3.6, Figure~\ref{fig:app} & \pass & Fixed; tests assert fields \\
 US5 & Route benchmark & \texttt{acceptance.py} paired surfaces & Table~\ref{tab:matrix}, \S3.3 & \pass & None \\
-US6 & Route benchmark & \texttt{acceptance.py} paired elevation & \S3.3, Appendix~\ref{app:results} & \pass & Fixed (\#38); rerun 90.6\% \\
+US6 & Route benchmark & \texttt{acceptance.py} paired elevation & \S3.3, Appendix~\ref{app:results} & \pass & Fixed; rerun 90.6\% \\
 US7 & Benchmark; manual & \texttt{acceptance.py} + \texttt{xmllint}; gpx.studio import & \S3.4, Figure~\ref{fig:gpx} & \pass & Add elevation to GPX (backlog) \\
 US8 & Manual; automated & Browser checklist; Node tests & \S3.6, Appendix~\ref{app:checklists} & \pass & Landmark search; hilly notice \\
-US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases & \S3.6 & \pass & Fixed (\#29, \#33) \\
-US10 & Benchmark; deployed & \texttt{acceptance.py}; \texttt{validate\_deployed.py} & Table~\ref{tab:latency}, \S3.5--3.6 & \pass & First requests: \#24, \#25, \#22 \\
+US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases & \S3.6 & \pass & Fixed \\
+US10 & Benchmark; deployed & \texttt{acceptance.py}; \texttt{validate\_deployed.py} & Table~\ref{tab:latency}, \S3.5--3.6 & \pass & Faster first requests in new cities \\
 US11 & Deployed validation & \texttt{validate\_deployed.py} metro smoke & \S3.6, Appendix~\ref{app:results} & \pass & Rebuild older metro graphs \\
-Privacy & Code review; tests & Privacy and log tests & \S2.7, \S3.7 & \pass & Logs fixed (\#31) \\
+Privacy & Code review; tests & Privacy and log tests & \S2.7, \S3.7 & \pass & Logs fixed \\
 Access. & Automated audit & Lighthouse via PageSpeed Insights & \S3.6 & 96/100 & Name the start pin; manual pass \\
 \bottomrule
 \end{tabularx}
@@ -164,7 +164,7 @@ Los Angeles 36, Atlanta 34, Boston 35, Phoenix 34. All 216 were closed,
 within the $\pm$0.25 mile band and within 10\%, with matching GPX. Every area
 answered from precomputed routes except New York (4 of 12; 8 planned live).
 
-\paragraph{US6 ties (live).} Before the 18 November fix (\#38), eleven pairs
+\paragraph{US6 ties (live).} Before the 18 November fix, eleven pairs
 tied and none had the hilly route climbing less. After it no pair tied; in
 three the flat route climbed as much or more (ring\_120 3\,mi, ring\_240
 8\,mi, ring\_300 3\,mi).

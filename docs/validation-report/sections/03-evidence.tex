@@ -131,7 +131,7 @@ of alternatives climbing 372 and 414\,ft that also had no interruptions. The
 median top-route gain was 581\,ft flat and 646\,ft hilly: the preference
 works in the intended direction, but weakly.
 
-We changed the design on 18 November (\#38). A flat request now pays for
+We changed the design on 18 November. A flat request now pays for
 climbing during the path search itself: each metre of ascent costs as much as
 ten metres of extra distance, so a 5\% grade adds half an edge's length.
 Balanced and hilly searches are unchanged. We also tried a matching credit for
@@ -209,7 +209,7 @@ interface, and the score breakdown the proposal described was never built.
 Our automated tests checked that displayed values were correct but not that
 the required ones were present, so neither change failed a test.
 
-We fixed this on 18 November (\#29). Each card now shows major-road crossings
+We fixed this on 18 November. Each card now shows major-road crossings
 and a line with the distance off target, the repeated share and the score.
 The selected route's panel adds an expandable ``Why this rank'' list of all
 eight components, each with what it measured and its points, which sum to the
@@ -243,7 +243,7 @@ These requests always plan live and took a median of 15.2\,s (worst
 24.0\,s). In 5 of the 19 routes the reported driving distance was
 \emph{shorter} than the straight-line distance, because it is measured
 between the nearest road-network points and leaves out the short legs onto
-the network. A fix (\#33) adds those legs: over all 37,061 pairs of a public
+the network. A fix adds those legs: over all 37,061 pairs of a public
 park and a shipped start within 3 miles of it, the drive was below the
 straight line in 380 pairs before and in none after.
 
@@ -261,8 +261,7 @@ case.
 Almost all of a first request's time is spent loading one map tile into
 memory. On the regional server, rebuilding the largest tile of the
 Atlanta, Boston and Phoenix batch (263{,}000 nodes) from its file took 6--7\,s of the request; reading and
-decompressing it took 0.6\,s. Two changes deployed on 14 November target this
-(\#24, \#25). Loading pauses Python's garbage collector, which cut that tile's
+decompressing it took 0.6\,s. Two changes deployed on 14 November target this. Loading pauses Python's garbage collector, which cut that tile's
 load from 6.7 to 3.8\,s over two runs each. The page also asks the server to
 load a start's tile as soon as the start is set, while the runner is still
 choosing a distance. The deployment script requests routes directly and so
@@ -365,14 +364,14 @@ route request, while passing against the backend directly. The hosting
 platform's cache for the public \texttt{/api} forwarding route stored the
 place list in whichever compression the first client asked for and served it
 to everyone. Browsers cope; ordinary HTTP clients, including our monitoring,
-do not. Turning off caching on that route (\#34) fixed it on a preview.
+do not. Turning off caching on that route fixed it on a preview.
 
 \paragraph{A weak live answer.}
 One 3 mile request from a park start was answered live with three near
 out-and-backs (roundness 0.13), two repeating 23\% of their length. Planning
 live from all 48 public park starts at 3 and 5 miles, 12 of 95 answers had
 such a route, and in none was a rounder in-band route left unshown, so
-excluding them would only return fewer routes. The fix (\#32) adds a notice
+excluding them would only return fewer routes. The fix adds a notice
 instead: ``No rounder loop of this length was found from this start''.
 
 \subsection{Findings outside the acceptance criteria}
@@ -405,7 +404,7 @@ street network. The other had no good loop at all, and live planning did
 poorly there too (38\% repeated distance). A fix that retries from the nearest
 connected point and searches a wider ring of cells raised the rate to
 582/600 (97.0\%) with identical results for the earlier hits. It was merged
-(pull request \#15) and has been live since the 18 November backend
+and has been live since the 18 November backend
 release; we have not rerun the 600-request check against production since.
 
 \paragraph{Privacy.}
@@ -414,7 +413,7 @@ request history. We did find two log lines that record location. When
 pre-loading a map fails, the API logs the runner's exact start coordinates,
 and when a precomputed route is unusable it logs the 200\,m cell the request
 fell in. Neither is stored by RunLine, but the hosting platforms keep logs.
-Both lines now name the area instead (\#31), with tests that fail if a log
+Both lines now name the area instead, with tests that fail if a log
 line contains a start's coordinates or cell.
 
 \paragraph{Robustness of the precompute pipeline.}
@@ -423,7 +422,7 @@ bug. A cluster task in batch \texttt{b2} (Chicago, Houston and Miami) crashed
 with an invalid longitude, blocking the whole batch. When a direction's best
 attempt was a loop only a few metres long, a retry scaled the next attempt by
 target over measured length and placed waypoints thousands of kilometres
-away. We capped the rescale (\#26), reproduced the crash in a regression
+away. We capped the rescale, reproduced the crash in a regression
 test, confirmed the benchmark and shape audit were unchanged, and reran the
 batch, which merged with 850{,}512 precomputed routes; the repository records
 the run details.
