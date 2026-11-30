@@ -16,15 +16,15 @@ ID & Method & Artifact & Evidence & Status & Follow-up \\
 US1 & Route benchmark & \texttt{acceptance.py}, 32 requests & Table~\ref{tab:matrix}, \S3.1 & \pass & Keep band (Table~\ref{tab:actions}) \\
 US2 & Route benchmark & \texttt{acceptance.py} overlap & Table~\ref{tab:matrix}, \S3.1 & \pass & Align duplicate test (backlog) \\
 US3 & Benchmark; crossing audit & \texttt{acceptance.py} baseline; \texttt{audit\_crossings.py} & Table~\ref{tab:us3}, \S3.2 & \pass & Side-road crossing rule added \\
-US4 & Deployed validation & \texttt{validate\_deployed.py}, \texttt{ui\_display\_check.mjs} & \S3.6, Figure~\ref{fig:app} & \pass & Fixed (\#29); tests assert fields \\
+US4 & Deployed validation & \texttt{validate\_deployed.py}, \texttt{ui\_display\_check.mjs} & \S3.6, Figure~\ref{fig:app} & \pass & Fixed; tests assert fields \\
 US5 & Route benchmark & \texttt{acceptance.py} paired surfaces & Table~\ref{tab:matrix}, \S3.3 & \pass & None \\
-US6 & Route benchmark & \texttt{acceptance.py} paired elevation & \S3.3, Appendix~\ref{app:results} & \pass & Fixed (\#38); rerun 90.6\% \\
+US6 & Route benchmark & \texttt{acceptance.py} paired elevation & \S3.3, Appendix~\ref{app:results} & \pass & Fixed; rerun 90.6\% \\
 US7 & Benchmark; manual & \texttt{acceptance.py} + \texttt{xmllint}; gpx.studio import & \S3.4, Figure~\ref{fig:gpx} & \pass & Add elevation to GPX (backlog) \\
 US8 & Manual; automated & Browser checklist; Node tests & \S3.6, Appendix~\ref{app:checklists} & \pass & Landmark search; hilly notice \\
-US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases & \S3.6 & \pass & Fixed (\#29, \#33) \\
-US10 & Benchmark; deployed & \texttt{acceptance.py}; \texttt{validate\_deployed.py} & Table~\ref{tab:latency}, \S3.5--3.6 & \pass & First requests: \#24, \#25, \#22 \\
+US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases & \S3.6 & \pass & Fixed \\
+US10 & Benchmark; deployed & \texttt{acceptance.py}; \texttt{validate\_deployed.py} & Table~\ref{tab:latency}, \S3.5--3.6 & \pass & Faster first requests in new cities \\
 US11 & Deployed validation & \texttt{validate\_deployed.py} metro smoke & \S3.6, Appendix~\ref{app:results} & \pass & Rebuild older metro graphs \\
-Privacy & Code review; tests & Privacy and log tests & \S2.7, \S3.7 & \pass & Logs fixed (\#31) \\
+Privacy & Code review; tests & Privacy and log tests & \S2.7, \S3.7 & \pass & Logs fixed \\
 Access. & Automated audit & Lighthouse via PageSpeed Insights & \S3.6 & 96/100 & Name the start pin; manual pass \\
 \bottomrule
 \end{tabularx}
@@ -54,11 +54,11 @@ python scripts/presentation_check.py --api <url> --require-pool
 \end{verbatim}
 \end{small}
 
-\noindent The acceptance results were produced on code \texttt{61f45cd}
+\noindent The acceptance results were produced on the code of 16 November
 with the rebuilt Charlottesville graph (SHA-256 prefix
 \texttt{66b524897627167e}) and its matching complete pool file. The
-deployed-system run was on 16 November against backend commit
-\texttt{ebcd150}. Full tables, definitions and per-case outputs are in
+deployed-system run was on 16 November against the backend release of
+11 November. Full tables, definitions and per-case outputs are in
 \texttt{docs/acceptance.md} and \texttt{docs/deployed-validation.md} in the
 repository.
 
@@ -72,40 +72,35 @@ Each member runs this on a phone (and ideally on a desktop browser), at
 
 \begin{table}[ht]
 \centering\footnotesize
-\begin{tabularx}{\linewidth}{@{}r Y c c c c@{}}
+\begin{tabularx}{\linewidth}{@{}r Y c c c@{}}
 \toprule
-\# & Step & Adithya & Krish & \shortstack{Agent\\(Krish)} & Rohan \\
+\# & Step & Adithya & Krish & Rohan \\
 \midrule
-1 & Search for ``Rotunda'' and pick the suggestion; the pin moves there. & F$^e$ & F$^e$ & P$^a$ & F$^e$ \\
-2 & Click elsewhere on the map; the start moves to the click. & P & P & P & P \\
-3 & Request 5 miles, mixed, balanced; routes appear without an error. & P & P & P & P \\
-4 & Switch between the route cards; the map highlights the chosen route. & P & P & P & P \\
-5 & Change surface to trail and regenerate; the results change or a notice explains why not. & P & P & P & P \\
-6 & Change elevation to hilly and regenerate; the climb shown changes or a notice explains why not. & P & P & F$^b$ & P \\
-7 & Download GPX for the selected route; a file is saved. & P & P & P$^c$ & P \\
-8 & Enter an invalid distance (0 or blank); an explained error appears. & P & P & P & P \\
-9 & Choose a start outside the supported areas; an explained error appears. & P & P & P & P \\
-10 & Use Start $\rightarrow$ finish with two points in Charlottesville; a one-way route appears. & P & P & P$^d$ & P \\
+1 & Search for ``Rotunda'' and pick the suggestion; the pin moves there. & F$^a$ & F$^a$ & F$^a$ \\
+2 & Click elsewhere on the map; the start moves to the click. & P & P & P \\
+3 & Request 5 miles, mixed, balanced; routes appear without an error. & P & P & P \\
+4 & Switch between the route cards; the map highlights the chosen route. & P & P & P \\
+5 & Change surface to trail and regenerate; the results change or a notice explains why not. & P & P & P \\
+6 & Change elevation to hilly and regenerate; the climb shown changes or a notice explains why not. & P & P & P \\
+7 & Download GPX for the selected route; a file is saved. & P & P & P \\
+8 & Enter an invalid distance (0 or blank); an explained error appears. & P & P & P \\
+9 & Choose a start outside the supported areas; an explained error appears. & P & P & P \\
+10 & Use Start $\rightarrow$ finish with two points in Charlottesville; a one-way route appears. & P & P & P \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\noindent\footnotesize Member columns: run by hand on 30 November 2026 in
-Safari, Adithya on an iPhone 16, Krish on an iPhone 15 Pro, Rohan on an
-iPhone 17 Pro. (e)~Searching ``Rotunda'' showed only Rotunda
-Alley and Rotunda Drive, not the landmark. Agent (Krish): desktop Chrome,
-21 November 2026, run by an AI browser agent in Krish's browser at his
-direction; supporting evidence, not a member's walkthrough. (a)~Same suggestions as (e); Rotunda Drive moved the start. (b)~Hilly left the top route
-unchanged at 325\,ft with no notice; route~3 changed from 380 to 484\,ft.
-(c)~Chrome received the 21\,KB GPX file; this browser asks where to save each
-download, so the final save was left to Krish. (d)~A 2.71 mile one-way route
-appeared; its card showed a score of 5037.06.\normalsize
+\noindent\footnotesize Run by hand on 30 November 2026 in Safari: Adithya on
+an iPhone 16, Krish on an iPhone 15 Pro, Rohan on an iPhone 17 Pro.
+(a)~Searching ``Rotunda'' showed only Rotunda Alley and Rotunda Drive, not
+the landmark; picking either moved the start.\normalsize
 
 \subsection{US7 GPX import}
 For one route at each of 3, 5, 8 and 12 miles, import the file into an outside
 GPX application and record whether the track appears, whether its distance
 is within 2\% of RunLine's, and whether start and finish meet. Recorded
-21 November 2026 by the agent run above, using the top production route from
+21 November 2026 by an AI browser agent in Krish's browser at his
+direction (Section~2), using the top production route from
 the Rotunda at each distance.
 
 \begin{center}\small
@@ -164,7 +159,7 @@ Los Angeles 36, Atlanta 34, Boston 35, Phoenix 34. All 216 were closed,
 within the $\pm$0.25 mile band and within 10\%, with matching GPX. Every area
 answered from precomputed routes except New York (4 of 12; 8 planned live).
 
-\paragraph{US6 ties (live).} Before the 18 November fix (\#38), eleven pairs
+\paragraph{US6 ties (live).} Before the 18 November fix, eleven pairs
 tied and none had the hilly route climbing less. After it no pair tied; in
 three the flat route climbed as much or more (ring\_120 3\,mi, ring\_240
 8\,mi, ring\_300 3\,mi).

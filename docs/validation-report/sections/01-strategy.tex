@@ -78,16 +78,14 @@ routes or the score breakdown useful. We return to this gap in
 Sections~\ref{sec:analysis} and~\ref{sec:readiness}.
 
 The evidence covers a specific version of the system. The benchmark measured
-\texttt{main} at commit \texttt{f482881} \citep{runline2026repo}, and the
-deployed checks measured the production site at
-\url{https://runline-nine.vercel.app}. During the first deployed run on
-16 November, the production backend reported commit \texttt{ebcd150} from
-11 November, three code pull requests behind \texttt{main}. None of them
-changed scoring, but one (\#26) changed how loops are generated in rare,
-degenerate cases. The backend was redeployed on 18 November at
-\texttt{62e37f5}, which includes every change the benchmark measured plus the
-fixes described in Section~\ref{sec:analysis}, and the deployed checks were
-rerun against it. Charlottesville
+the code as of 16 November \citep{runline2026repo}, and the deployed checks
+measured the production site at \url{https://runline-nine.vercel.app}.
+During the first deployed run on 16 November, the production backend was
+still the release of 11 November, three changes behind the benchmarked code.
+None of them changed scoring, but one changed how loops are generated in
+rare, degenerate cases. The backend was redeployed on 18 November with every
+change the benchmark measured plus the fixes described in
+Section~\ref{sec:analysis}, and the deployed checks were rerun against it. Charlottesville
 is the primary area. Its graph was rebuilt in November to keep signalized
 crosswalks, and it is served with a complete set of precomputed routes
 (11,417 pools, 605,206 loops). Washington DC, New York, Los Angeles, Atlanta,
