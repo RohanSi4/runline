@@ -46,36 +46,14 @@ Manual review & Checklists in Appendix~\ref{app:checklists}: browser walk-throug
 
 \subsection{Automated tests}
 The suite has 223 Python tests across 24 files and 35 Node tests that load the
-real browser scripts (\texttt{web/app.js} and \texttt{web/run.js}) into a
-sandbox. Table~\ref{tab:tests} groups them by what they protect. Tests build
-small synthetic graphs where an answer can be worked out by hand, for example
-a straight crossing of a major road versus a turn that stays on the same
-side, and they also run complete requests on the shipped Charlottesville
-graph. A GitHub Actions workflow runs both suites on every pull request; it
-was added during this validation work (pull request \#21), after we found
-that only Vercel's preview build had been checking pull requests. A pull
-request that broke tests could previously show as passing.
-
-\begin{table}[ht]
-\centering\small
-\caption{Automated test suite by area (Python unless noted).}
-\label{tab:tests}
-\begin{tabularx}{\linewidth}{@{}Y r Y@{}}
-\toprule
-Area & Tests & What it checks \\
-\midrule
-Graph building and metrics (\texttt{osm}, \texttt{pbf}, signal builders) & 63 & Simplification keeps geometry and signal nodes; crossing, signal and repetition counts on hand-built cases \\
-Pool storage and serving & 34 & Format round trips, graph-hash checks, neighbour reads, corrupt or stale pools fall back to live planning \\
-Metro tiling and tile serving & 52 & Each cell owned by exactly one tile; tile loading, cache bounds, metro precompute \\
-Scoring, planning and coverage & 22 & Penalties applied correctly; preferences change rank; coverage limits reported \\
-Start-to-finish routes & 20 & Snapping limits, unreachable or identical endpoints, forwarding rules \\
-API, regional forwarding and errors & 16 & Validation errors return explained 4xx; regional outages return 503 \\
-GPX and export & 5 & Well-formed GPX whose track matches the route \\
-Other (geometry, elevation, starts, privacy, rehearsal) & 11 & Includes a check that the public benchmark file holds no coordinates or addresses \\
-Browser logic (Node) & 35 & Request flow, error display, route switching, GPS recording on synthetic samples \\
-\bottomrule
-\end{tabularx}
-\end{table}
+real browser scripts into a sandbox; the repository lists them by area. Tests
+build small synthetic graphs where the answer can be worked out by hand, for
+example a straight crossing of a major road versus a turn that stays on the
+same side, and also run complete requests on the shipped Charlottesville
+graph. A GitHub Actions workflow now runs both suites on every pull request
+(\#21). We added it during this validation work, after finding that only
+Vercel's preview build had been checking pull requests, so a pull request
+that broke tests could show as passing.
 
 \subsection{Route benchmark and acceptance script}
 The benchmark uses eight public Charlottesville starts: the Rotunda, the

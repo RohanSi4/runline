@@ -53,45 +53,20 @@ US11 & Nice & At least one additional area, built with the same pipeline, passes
 \end{tabularx}
 \end{table}
 
-To decide whether RunLine meets those criteria we used five validation
-methods, each chosen for what it can establish about a route planner and what
-the others cannot. Appendix~\ref{app:trace} traces every criterion through the
-method that tested it, the artifact that ran, the evidence it produced and the
-decision we took.
-
-\begin{enumerate}
-\item \textbf{Automated tests.} A pytest suite and two Node test files check
-  the deterministic pieces: distance and overlap calculations, signal and
-  crossing counts, repeated-segment detection, scoring, GPX generation, pool
-  storage and serving, coverage errors, and the browser's request and
-  recording logic. These establish that each component computes what it
-  claims to on known inputs. They cannot show that the routes are good.
-\item \textbf{A fixed route benchmark measured against the acceptance
-  criteria.} Eight public Charlottesville starts at 3, 5, 8 and 12 miles
-  (32 requests) are planned under each preference setting, and a script
-  computes every numeric criterion (US1, US2, US3, US5, US6, US7 and the local
-  part of US10). This is the method the proposal committed to. Because the
-  inputs are fixed, it also works as a regression test: our repository rules
-  require before-and-after benchmark and shape-audit numbers for any change
-  to the routing, scoring or model code before it can be merged.
-\item \textbf{An independent audit of the crossing metric.} US3 depends on
-  the planner counting major-road crossings correctly, and a metric that only
-  agrees with itself proves nothing. We built a separate geometric labeller
-  that cuts each route's corridor along major-road centrelines and counts a
-  crossing whenever the route moves from one side to the other. We then
-  checked it against hand-labelled cases and measured the planner's count
-  against its labels.
-\item \textbf{Validation of the deployed system.} Scripted requests against
-  the public URL check what a runner actually receives: response times
-  (US10), coverage in the additional metro areas (US11), closed loops and
-  matching GPX, error handling, nearby-start suggestions (US9), and whether
-  the numbers the interface displays match the API's metrics (US4).
-\item \textbf{Manual review by the team.} The browser checklist (US8), the
-  ten nearby-start cases (US9), opening GPX files in an outside application
-  (US7) and a three-person route review cover what scripts cannot judge:
-  whether the interface is usable and whether a route looks like something a
-  runner would actually run.
-\end{enumerate}
+We used five methods to test those criteria. Table~\ref{tab:procedures}
+gives each one's procedure, and Appendix~\ref{app:trace} traces every
+criterion through the method, artifact and evidence behind its verdict.
+Automated tests check the deterministic pieces on known inputs, but cannot
+show that a route is good. A fixed benchmark of 32 Charlottesville requests
+(eight public starts at 3, 5, 8 and 12 miles) computes every numeric
+criterion; because its inputs never change, our repository rules also
+require its before-and-after numbers for any routing change. US3 depends on
+the planner counting its own major-road crossings, so we checked that count
+against a geometric labeller built separately rather than trusting it.
+Scripted requests against the public site measure what a runner actually
+receives. Manual review by the team covers what scripts cannot judge: whether
+the interface is usable and whether a route looks like one a runner would
+run.
 
 We deliberately did not run a study with outside participants, as the
 proposal stated. Recruiting runners would have required consent procedures
