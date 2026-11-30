@@ -74,7 +74,7 @@ Each member runs this once on a desktop browser and once on a phone, at
 \centering\small
 \begin{tabularx}{\linewidth}{@{}r Y c c c@{}}
 \toprule
-\# & Step & Adithya & Krish & Rohan \\
+\# & Step & Adithya & Krish (agent) & Rohan \\
 \midrule
 1 & Search for ``Rotunda'' and pick the suggestion; the pin moves there. & & P$^a$ & \\
 2 & Click elsewhere on the map; the start moves to the click. & & P & \\
@@ -157,6 +157,15 @@ and 12\,mi; ring\_240 5, 8 and 12\,mi; ring\_300 3\,mi. No pair had the hilly
 route climbing less. After the 18 November fix (\#38) no pair tied; in three
 the flat route climbed more (ring\_120 3\,mi, 355 vs 231\,ft; ring\_240 8\,mi,
 868 vs 728\,ft) or the same (ring\_300 3\,mi, 231\,ft).
+
+\paragraph{Completed low-priority fixes.} Two low-priority findings were
+fixed and verified during validation and are no longer open actions. The
+public site's \texttt{/api} forwarding route cached the place list in one
+encoding for every client, which broke non-browser clients; caching on that
+route was turned off (\#34), and each encoding was correct on a preview.
+Reported drive distances could be shorter than the straight line because they
+omitted the legs onto the road network; those legs are now added (\#33), and
+none of 37,061 park--start pairs is below the straight line.
 
 \paragraph{Manual checklists.} The US8 checklist and GPX import record are in
 Appendix~\ref{app:checklists}; the route review has not been recorded yet. Any step marked F is added to

@@ -1,23 +1,10 @@
 \section{Analysis \& Action Plan}
 \label{sec:analysis}
 
-Read against the definition of success in Section~1, the routing engine meets the goal the proposal set for it. Requests return
-loops close to the requested distance (US1), with real alternatives (US2), and
-with a quarter to a third of the interruptions a distance-only planner would pick
-(US3), at a distance cost well inside the limit. The surface preference works
-reliably (US5), GPX output is valid (US7), the system is fast once warm
-(US10), and the same pipeline now serves six more metro areas (US11). The
-first validation run found the result weaker at the point where the runner
-meets the engine. The proposal promised that a runner could ``compare
-measurable tradeoffs'' and ``make the final choice'' themselves (US4), and on
-16 November the interface did not show most of the tradeoffs the engine was
-making. We fixed that display on 18 November and the rerun passed. The same
-day we changed how the elevation preference steers the search, which brought
-US6 from 65.6\% to 90.6\% live. With the outside-application import
-recorded on 21 November, all seven must-haves are met. One should-have, US8,
-waits on two of the three members' browser checklists, and the one run we
-have found a real gap: the hilly setting can leave the top route unchanged
-without telling the runner.
+All seven must-haves are met (Table~\ref{tab:matrix}); two of them, US4 and
+US6, only after the fixes of 18 November. US8 is the one open criterion. This
+section records how we ranked what validation found and what we decided for
+each finding.
 
 We ranked issues by how much they affect what a runner sees and by whether
 they break a must-have criterion. The two display gaps ranked first, so we
@@ -67,24 +54,7 @@ Medium & GPX files carry no elevation, so apps show 0 climb & Backlog & Write ea
 \end{tabularx}
 \end{table}
 
-\begin{table}[htbp]
-\centering\footnotesize
-\renewcommand{\arraystretch}{1.0}% this table only
-\caption{Decisions on the main findings: low priority (continues Table~\ref{tab:actions}).}
-\label{tab:actions-low}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.1cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.6cm} Y l >{\raggedright\arraybackslash}p{2.9cm}@{}}
-\toprule
-Priority & Finding & Decision & Action & Owner & How we verify \\
-\midrule
-Low & Start-to-finish card shows a score of about 5,000 & Planned fix & Show a comparable score, or none, for start-to-finish routes & Rohan & Step 10 card shows a score on the loop scale \\
-Low & Place list served in one encoding to every client & Completed fix (\#34) & Turn off caching on the public site's \texttt{/api} forwarding route & Rohan & Each encoding correct on a preview; both rehearsal scripts pass against the public site \\
-Low & Metros use graphs without crosswalk signals & Deferred & Rebuild with the signal-preserving builder in the cluster batches (\texttt{b2} and \texttt{b4} already use it) & Krish & Signal-node counts and benchmark per metro \\
-Low & Drive distance can be below straight line & Completed fix, deployed (\#33) & Add the legs from each start onto the road network & Rohan & 37,061 park--start pairs: none below the straight line \\
-Low & US1 5\% rule vs.\ the $\pm$0.25 mile band & Explicit decision & Keep the band; the 3 mile misses are deliberate trades for fewer interruptions & Rohan & Report both measures \\
-Low & US2 overlap definition differs from the code & Backlog & Align the duplicate test with the shorter-route measure & Rohan & US2 served rerun \\
-\bottomrule
-\end{tabularx}
-\end{table}
+
 
 Several limits qualify every conclusion above.
 \begin{itemize}
@@ -110,3 +80,22 @@ Several limits qualify every conclusion above.
   help someone choose is untested, and so is whether our ranking matches
   what runners prefer.
 \end{itemize}
+
+% Flush Table~\ref{tab:actions}, then keep the low-priority table with the readiness section.
+\clearpage
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.0}% this table only
+\caption{Decisions on the main findings: low priority (continues Table~\ref{tab:actions}).}
+\label{tab:actions-low}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.1cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.6cm} Y l >{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+Priority & Finding & Decision & Action & Owner & How we verify \\
+\midrule
+Low & Start-to-finish card shows a score of about 5,000 & Planned fix & Show a comparable score, or none, for start-to-finish routes & Rohan & Step 10 card shows a score on the loop scale \\
+Low & Metros use graphs without crosswalk signals & Deferred & Rebuild with the signal-preserving builder in the cluster batches (\texttt{b2} and \texttt{b4} already use it) & Krish & Signal-node counts and benchmark per metro \\
+Low & US1 5\% rule vs.\ the $\pm$0.25 mile band & Explicit decision & Keep the band; the 3 mile misses are deliberate trades for fewer interruptions & Rohan & Report both measures \\
+Low & US2 overlap definition differs from the code & Backlog & Align the duplicate test with the shorter-route measure & Rohan & US2 served rerun \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -14,13 +14,6 @@ is the path the API actually uses: precomputed routes first, live planning
 if none fit. In the served run, precomputed routes answered 30 of the 32
 default requests.
 
-Throughout this section, numbers and counts are what the scripts and checks
-recorded; each is traceable to an artifact through
-Appendix~\ref{app:trace}. Where we explain \emph{why} a result came out as it
-did, we say so, and we name the evidence the explanation rests on (a code
-path, a plotted disagreement, a rerun). Explanations we did not confirm by
-experiment are marked as likely rather than stated as fact.
-
 \begin{table}[ht]
 \centering\small
 \caption{Acceptance criteria results. ``Live'' is the planner alone; ``served'' is what the API returns.}
@@ -36,7 +29,7 @@ US4 & \multicolumn{2}{l}{Values match API (0 of 3,969 differ); all 8 components 
 US5 & 62/64 (96.9\%) toward preference & 63/64 (98.4\%) & \pass \\
 US6 & 21/32 (65.6\%) $\rightarrow$ 29/32 (90.6\%) after fix & 26/32 (81.2\%); 28/32 on rerun & \pass \\
 US7 & 10/10 valid against GPX 1.1 schema & 10/10; 4/4 open in gpx.studio, length within 0.1\% & \pass \\
-US8 & \multicolumn{2}{l}{1 of 3 members' runs recorded (desktop, 9/10 steps pass); browser tests 35/35} & \pending \\
+US8 & \multicolumn{2}{p{0.66\linewidth}}{Agent-operated desktop check under Krish's direction: 9/10 steps pass. Team-member and phone walkthroughs outstanding; browser tests 35/35} & \pending \\
 US9 & \multicolumn{2}{l}{19/19 starts in radius; score and drive cost shown (fixed 18 Nov)} & \pass \\
 US10 & Laptop: median 0.33\,s, p95 1.18\,s & Production: median 0.48\,s, p95 1.95\,s; rerun 0.44 / 1.42\,s & \pass \\
 US11 & \multicolumn{2}{l}{6/6 areas: 72/72 requests, 216 valid routes; rerun 71/72} & \pass \\
@@ -122,9 +115,11 @@ from 0.50 to 0.85, and road requests lowered it to 0.14. Across the 64
 paired comparisons, 62 (96.9\%) moved toward the requested surface live and
 63 (98.4\%) served, which meets the 75\% bar.
 
-US6 is the one must-have that is not fully met. The hilly route climbed more
-than the flat route in 21 of 32 live pairs (65.6\%), short of 80\%. Served, it
-did in 26 of 32 (81.2\%), which passes by a single pair. In no pair did the
+US6 initially failed in live mode: on 16 November the hilly route climbed
+more than the flat route in 21 of 32 live pairs (65.6\%), short of 80\%.
+Served, it did in 26 of 32 (81.2\%), passing by a single pair. After the
+18 November change described below it passed in both modes (29/32 live,
+28/32 served). In no pair did the
 hilly route climb \emph{less} than the flat one. Every miss is a tie, where
 both settings returned the same top route. The cause is in the design. The
 elevation preference changes only the final ranking, not the path search, so
@@ -148,8 +143,7 @@ the flat one in 29 of 32 live pairs (90.6\%) with no ties, and in 28 of 32
 served (87.5\%). The median flat top route fell from 581 to 475\,ft, all 32
 flat top routes were within the distance band (31 before), and the shape of
 flat routes did not change. Balanced requests, and therefore US1, US3 and US5,
-gave identical results. US6 is now met; the fix has been deployed since
-18 November.
+gave identical results.
 
 \subsection{Export (US7)}
 Ten routes sampled across the four distances all parsed and validated against
@@ -173,7 +167,7 @@ see the climb RunLine displays.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/gpx-studio-import.jpg}
+\includegraphics[width=0.8\linewidth]{figures/gpx-studio-import.jpg}
 \caption{US7: the 3, 5, 8 and 12 mile routes from the Rotunda opened in
 gpx.studio (21 November). Each file loads as a closed loop; the panel shows
 the selected 3 mile file's length, 5.05\,km (3.14 miles), and its 0\,m climb.}
@@ -227,7 +221,7 @@ shown with their points. US4 is now met.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\linewidth]{figures/app-results.jpg}
+\includegraphics[width=0.8\linewidth]{figures/app-results.jpg}
 \caption{The deployed interface after a 5 mile request from the Rotunda
 (18 November, after the fix). Each card shows crossings, distance off target,
 repetition and score; the panel's ``Why this rank'' list gives every scoring
@@ -331,8 +325,10 @@ names, that picking one moved the start, and that a typed address and a map
 click at the same point produced identical routes. A start-to-finish request
 in Charlottesville returned a correct 3.48 mile path in 1.7\,s. These checks
 support US8 but do not replace the three-person checklist the proposal
-specifies. One of the three runs is recorded (Appendix~\ref{app:checklists}):
-on desktop Chrome, nine of ten steps passed. Step 6 failed as written. With
+specifies. The only checklist run so far was operated by an AI browser agent in Krish's
+desktop Chrome under his direction (Appendix~\ref{app:checklists}); nine of
+ten steps passed. It is not a team member's own walkthrough, so it does not
+count toward US8. Step 6 failed as written. With
 the same start, distance and surface, switching to \emph{hilly} left the top
 route unchanged (325\,ft of climbing) with no notice saying why; only the
 third route changed, from 380 to 484\,ft. This is the residual US6 behaviour
@@ -340,8 +336,8 @@ described above, where the hilly setting only re-ranks, seen from the
 runner's side. Two smaller observations: searching ``Rotunda'' suggested
 Rotunda Alley and Rotunda Drive but not the landmark itself, and a
 start-to-finish route's card showed a score of 5037.06 where loops show
-scores near 3, which reads as an error. Adithya's and Rohan's runs, and every
-phone run, were not recorded, so US8 remains pending.
+scores near 3, which reads as an error. No team member's own walkthrough and no phone run
+has been recorded, so US8 remains pending.
 
 \paragraph{Accessibility.}
 Lighthouse's accessibility audit of the public page scored 96 out of 100 in
@@ -355,32 +351,20 @@ mistakes, not that the application is usable without a mouse or with a
 screen reader.
 
 \paragraph{A defect found by the validation tooling.}
-Both of our own rehearsal scripts failed against the public site before
-making a single route request, while passing against the backend directly.
-The cause is the place-list endpoint: the hosting platform's cache returns
-it Brotli-compressed even to clients that only accept gzip, which browsers
-handle but ordinary HTTP libraries do not. Runners are unaffected, but any
-non-browser client, including our monitoring, is. On 18 November the same
-cache returned gzip to every client, including one that asked for no
-compression. The public site's \texttt{/api} route forwards to the backend,
-and the platform's cache for that forwarding stored the backend's
-already-compressed answer for whichever client asked first; the backend's own
-cache was correct. Turning off caching on the forwarding route (\#34) gave
-each client its requested encoding on a preview deployment.
+Both of our rehearsal scripts failed against the public site before making a
+route request, while passing against the backend directly. The hosting
+platform's cache for the public \texttt{/api} forwarding route stored the
+place list in whichever compression the first client asked for and served it
+to everyone. Browsers cope; ordinary HTTP clients, including our monitoring,
+do not. Turning off caching on that route (\#34) fixed it on a preview.
 
 \paragraph{A weak live answer.}
-One 3 mile request from a park start was answered live with three routes
-that were all close to out-and-backs (roundness 0.13), two of them repeating
-23\% of their length. Live planning uses the 10\% repetition limit only to
-order routes, not to exclude them. On 16 November the interface did not show
-repetition at all; since the 18 November fix each card shows the repeated
-share. To see how often this happens we planned live from all 48 public park
-starts at 3 and 5 miles: 12 of the 95 answers showed at least one such route,
-and in none of them was a rounder route within twice the distance tolerance
-left unshown, because ranking already puts every rounder in-band route first.
-Excluding these routes would therefore only return fewer of them, so the fix
-(\#32) adds a notice instead: ``No rounder loop of this length was found
-from this start'', with the count when only some routes are affected.
+One 3 mile request from a park start was answered live with three near
+out-and-backs (roundness 0.13), two repeating 23\% of their length. Planning
+live from all 48 public park starts at 3 and 5 miles, 12 of 95 answers had
+such a route, and in none was a rounder in-band route left unshown, so
+excluding them would only return fewer routes. The fix (\#32) adds a notice
+instead: ``No rounder loop of this length was found from this start''.
 
 \subsection{Findings outside the acceptance criteria}
 \paragraph{Route shape.}
@@ -417,25 +401,15 @@ Both lines now name the area instead (\#31), with tests that fail if a log
 line contains a start's coordinates or cell.
 
 \paragraph{Robustness of the precompute pipeline.}
-Precomputing a batch of metro areas is itself a large test of the planner:
-batch \texttt{b2} (Chicago, Miami and Houston) ran the loop generator for
-every start cell of three metro areas, producing about 850{,}000 precomputed
-pools. One of its 4{,}000 cluster tasks failed after
-2\,h\,20\,min with ``longitude must be between $-$180 and 180'', and because the
-merge only runs when every task succeeds, the whole batch was blocked. The
-cause was a retry step: when a direction's best attempt was a loop only a few
-metres long, the generator scaled its next attempt by the ratio of target to
-measured length, which can exceed 1{,}000, and placed waypoints thousands of
-kilometres away. We reproduced it with a test on a 5\,m block, where a
-20 mile request placed a waypoint 12{,}432\,km out. The fix (\#26) caps the
-rescale at four times the base radius; with it, the benchmark and shape audit
-produced identical routes, so earlier batches remained valid. Rerunning the
-failed task exposed a second gap: the rerun recorded a newer code commit, and
-the merge correctly refused to mix commits. We added an explicit
-\texttt{--allow-commit} option that accepts a named commit only after the
-code between the two has been checked to compute the same pools, and records
-both commits in the merged file (\#41). Batch \texttt{b2} then merged with
-850{,}512 precomputed routes.
+Precomputing metro batches exercises the planner at scale, and it found one
+bug. A cluster task in batch \texttt{b2} (Chicago, Houston and Miami) crashed
+with an invalid longitude, blocking the whole batch. When a direction's best
+attempt was a loop only a few metres long, a retry scaled the next attempt by
+target over measured length and placed waypoints thousands of kilometres
+away. We capped the rescale (\#26), reproduced the crash in a regression
+test, confirmed the benchmark and shape audit were unchanged, and reran the
+batch, which merged with 850{,}512 precomputed routes; the repository records
+the run details.
 
 \paragraph{Map data.}
 Rebuilding the Charlottesville graph to keep signalized crosswalks raised the
