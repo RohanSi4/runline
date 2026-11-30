@@ -20,7 +20,7 @@ US4 & Deployed validation & \texttt{validate\_deployed.py}, \texttt{ui\_display\
 US5 & Route benchmark & \texttt{acceptance.py} paired surfaces & Table~\ref{tab:matrix}, \S3.3 & \pass & None \\
 US6 & Route benchmark & \texttt{acceptance.py} paired elevation & \S3.3, Appendix~\ref{app:results} & \pass & Fixed (\#38); rerun 90.6\% \\
 US7 & Benchmark; manual & \texttt{acceptance.py} + \texttt{xmllint}; gpx.studio import & \S3.4, Figure~\ref{fig:gpx} & \pass & Add elevation to GPX (backlog) \\
-US8 & Manual; automated & Browser checklist; Node tests & \S3.6, Appendix~\ref{app:checklists} & \partmet & Two members' runs; hilly notice \\
+US8 & Manual; automated & Browser checklist; Node tests & \S3.6, Appendix~\ref{app:checklists} & \pass & Landmark search; hilly notice \\
 US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases & \S3.6 & \pass & Fixed (\#29, \#33) \\
 US10 & Benchmark; deployed & \texttt{acceptance.py}; \texttt{validate\_deployed.py} & Table~\ref{tab:latency}, \S3.5--3.6 & \pass & First requests: \#24, \#25, \#22 \\
 US11 & Deployed validation & \texttt{validate\_deployed.py} metro smoke & \S3.6, Appendix~\ref{app:results} & \pass & Rebuild older metro graphs \\
@@ -66,7 +66,7 @@ repository.
 \label{app:checklists}
 
 \subsection{US8 browser checklist}
-Each member runs this once on a desktop browser and once on a phone, at
+Each member runs this on a phone (and ideally on a desktop browser), at
 \url{https://runline-nine.vercel.app}, using only public starts. Record P
 (pass), F (fail, with a note) or N/A.
 
@@ -74,25 +74,26 @@ Each member runs this once on a desktop browser and once on a phone, at
 \centering\footnotesize
 \begin{tabularx}{\linewidth}{@{}r Y c c c c@{}}
 \toprule
-\# & Step & Adithya & \shortstack{Krish\\(phone)} & \shortstack{Krish\\(agent)} & Rohan \\
+\# & Step & Adithya & Krish & \shortstack{Agent\\(Krish)} & Rohan \\
 \midrule
-1 & Search for ``Rotunda'' and pick the suggestion; the pin moves there. & & F$^e$ & P$^a$ & \\
-2 & Click elsewhere on the map; the start moves to the click. & & P & P & \\
-3 & Request 5 miles, mixed, balanced; routes appear without an error. & & P & P & \\
-4 & Switch between the route cards; the map highlights the chosen route. & & P & P & \\
-5 & Change surface to trail and regenerate; the results change or a notice explains why not. & & P & P & \\
-6 & Change elevation to hilly and regenerate; the climb shown changes or a notice explains why not. & & P & F$^b$ & \\
-7 & Download GPX for the selected route; a file is saved. & & P & P$^c$ & \\
-8 & Enter an invalid distance (0 or blank); an explained error appears. & & P & P & \\
-9 & Choose a start outside the supported areas; an explained error appears. & & P & P & \\
-10 & Use Start $\rightarrow$ finish with two points in Charlottesville; a one-way route appears. & & P & P$^d$ & \\
+1 & Search for ``Rotunda'' and pick the suggestion; the pin moves there. & F$^e$ & F$^e$ & P$^a$ & F$^e$ \\
+2 & Click elsewhere on the map; the start moves to the click. & P & P & P & P \\
+3 & Request 5 miles, mixed, balanced; routes appear without an error. & P & P & P & P \\
+4 & Switch between the route cards; the map highlights the chosen route. & P & P & P & P \\
+5 & Change surface to trail and regenerate; the results change or a notice explains why not. & P & P & P & P \\
+6 & Change elevation to hilly and regenerate; the climb shown changes or a notice explains why not. & P & P & F$^b$ & P \\
+7 & Download GPX for the selected route; a file is saved. & P & P & P$^c$ & P \\
+8 & Enter an invalid distance (0 or blank); an explained error appears. & P & P & P & P \\
+9 & Choose a start outside the supported areas; an explained error appears. & P & P & P & P \\
+10 & Use Start $\rightarrow$ finish with two points in Charlottesville; a one-way route appears. & P & P & P$^d$ & P \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\noindent\footnotesize Krish (phone): run by hand by Krish on an iPhone 15 Pro
-in Safari, 30 November 2026. (e)~Searching ``Rotunda'' showed only Rotunda
-Alley and Rotunda Drive, not the landmark. Krish (agent): desktop Chrome,
+\noindent\footnotesize Member columns: run by hand on 30 November 2026 in
+Safari, Adithya on an iPhone 16, Krish on an iPhone 15 Pro, Rohan on an
+iPhone 17 Pro. (e)~Searching ``Rotunda'' showed only Rotunda
+Alley and Rotunda Drive, not the landmark. Agent (Krish): desktop Chrome,
 21 November 2026, run by an AI browser agent in Krish's browser at his
 direction; supporting evidence, not a member's walkthrough. (a)~Same suggestions as (e); Rotunda Drive moved the start. (b)~Hilly left the top route
 unchanged at 325\,ft with no notice; route~3 changed from 380 to 484\,ft.

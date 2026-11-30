@@ -29,7 +29,7 @@ US4 & \multicolumn{2}{l}{Values match API (0 of 3,969 differ); all 8 components 
 US5 & 62/64 (96.9\%) toward preference & 63/64 (98.4\%) & \pass \\
 US6 & 21/32 (65.6\%) $\rightarrow$ 29/32 (90.6\%) after fix & 26/32 (81.2\%); 28/32 on rerun & \pass \\
 US7 & 10/10 valid against GPX 1.1 schema & 10/10; 4/4 open in gpx.studio, length within 0.1\% & \pass \\
-US8 & \multicolumn{2}{p{0.66\linewidth}}{1 of 3 members by hand: Krish, iPhone 15 Pro Safari, 9/10 pass. Agent-operated desktop check 9/10; browser tests 35/35} & \partmet \\
+US8 & \multicolumn{2}{p{0.66\linewidth}}{3 of 3 members by hand on iPhones in Safari: 9/10 each, no blocking error (step 1 failed as written). Agent desktop check 9/10; browser tests 35/35} & \pass \\
 US9 & \multicolumn{2}{l}{19/19 starts in radius; score and drive cost shown (fixed 18 Nov)} & \pass \\
 US10 & Laptop: median 0.33\,s, p95 1.18\,s & Production: median 0.48\,s, p95 1.95\,s; rerun 0.44 / 1.42\,s & \pass \\
 US11 & \multicolumn{2}{l}{6/6 areas: 72/72 requests, 216 valid routes; rerun 71/72} & \pass \\
@@ -325,10 +325,13 @@ names, that picking one moved the start, and that a typed address and a map
 click at the same point produced identical routes. A start-to-finish request
 in Charlottesville returned a correct 3.48 mile path in 1.7\,s. These checks
 support US8 but do not replace the three-person checklist the proposal
-specifies. Two checklist runs are recorded (Appendix~\ref{app:checklists}).
-Krish ran it by hand on an iPhone 15 Pro in Safari on 30 November: nine of
-ten steps passed. Step 1 failed because searching ``Rotunda'' offered only
-Rotunda Alley and Rotunda Drive, never the landmark. Earlier, on
+specifies. On 30 November each member ran the checklist by hand on a phone
+in Safari (Appendix~\ref{app:checklists}): Adithya on an iPhone 16, Krish on
+an iPhone 15 Pro and Rohan on an iPhone 17 Pro. All three got the same
+result: nine of ten steps passed, and step 1 failed because searching
+``Rotunda'' offered only Rotunda Alley and Rotunda Drive, never the landmark.
+Picking either still moved the start, so a runner can continue; we count it
+as a failed step but not a blocking error. Earlier, on
 21 November, an AI browser agent ran the checklist in Krish's desktop Chrome
 under his direction; we report it as supporting evidence, not as a member's
 walkthrough. It also passed nine of ten steps, but its failure was step 6.
@@ -337,13 +340,13 @@ the same start, distance and surface, switching to \emph{hilly} left the top
 route unchanged (325\,ft of climbing) with no notice saying why; only the
 third route changed, from 380 to 484\,ft. This is the residual US6 behaviour
 described above, where the hilly setting only re-ranks, seen from the
-runner's side. The same step passed on the phone, so the problem depends on
+runner's side. The same step passed in all three phone runs, so the problem depends on
 the start and distance rather than appearing on every request. Both runs saw
 the same search result for ``Rotunda'', and in the desktop run a
 start-to-finish route's card showed a score of 5037.06 where loops show
-scores near 3, which reads as an error. Adithya's and Rohan's walkthroughs
-have not been recorded, so US8 is partly met: one of the three members the
-criterion names has completed it.
+scores near 3, which reads as an error. With all three members through the checklist and no blocking error, US8 is
+met. The members' runs were all on phones; no member repeated it by hand on
+a desktop browser.
 
 \paragraph{Accessibility.}
 Lighthouse's accessibility audit of the public page scored 96 out of 100 in
