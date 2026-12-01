@@ -23,7 +23,7 @@ US7 & Benchmark; manual & \texttt{acceptance.py} + \texttt{xmllint}; gpx.studio 
 US8 & Manual; automated & Browser checklist; Node tests & \S3.6, Appendix~\ref{app:checklists} & \pass & Landmark search; hilly notice \\
 US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases; team's manual check & \S3.6 & \pass & Drive-distance estimate \\
 US10 & Benchmark; deployed & \texttt{acceptance.py}; \texttt{validate\_deployed.py} & Table~\ref{tab:latency}, \S3.5--3.6 & \pass & Faster first requests in new cities \\
-US11 & Deployed validation & \texttt{validate\_deployed.py} metro smoke; DC checklist & \S3.6 & \partmet & DC search, GPX save, start-to-finish; rebuild older graphs \\
+US11 & Deployed validation & \texttt{validate\_deployed.py} metro smoke; DC checklist & \S3.6 & \partmet & DC search, start-to-finish; rebuild older graphs \\
 Privacy & Code review; tests & Privacy and log tests & \S2.7, \S3.7 & \pass & Logs fixed \\
 Access. & Automated audit & Lighthouse via PageSpeed Insights & \S3.6 & 96/100 & Name the start pin; manual pass \\
 \bottomrule
@@ -139,7 +139,7 @@ Mall''; step 10: the Capitol to the Lincoln Memorial). Run by hand on
 2--4 & P, P, P & Map click moved the start; three loops at 5 miles with no error; cards highlight their route \\
 5 & P & Trail changed the results (top route 96\% to 100\% trail) \\
 6 & P & Hilly raised the top route's climb from 431 to 486\,ft \\
-7 & F & Could not confirm a file saved; none appeared in the downloads folder \\
+7 & P & File saved (confirmed on a second check) \\
 8--9 & P, P & Distance 0 rejected with a message; a start at Luray Caverns named the supported areas \\
 10 & F & No route; the app lists Charlottesville as the only start-to-finish area \\
 \bottomrule

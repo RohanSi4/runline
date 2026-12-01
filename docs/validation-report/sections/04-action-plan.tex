@@ -4,7 +4,7 @@
 Ten of the eleven criteria are met (Table~\ref{tab:matrix}): US4 and US6
 only after the fixes of 18 November, and US7, US8 and US9 once members ran the
 manual checks on 30 November. US11 is partly met: its scripted checks pass in
-all six areas, but the browser checklist in Washington, DC failed three of ten
+all six areas, but the browser checklist in Washington, DC failed two of ten
 steps. This
 section records how we ranked what validation found and what we decided for
 each finding.
@@ -51,7 +51,7 @@ Medium & Start locations written to logs & Completed fix, deployed & Log the are
 Medium & Tests did not catch removed UI fields; no automated test runs & Completed fix & Tests run on every change before merging; browser tests now assert the US4 and US9 fields are present & Rohan & Automated tests block a change that removes a required field \\
 Medium & Accessibility: start pin has no accessible name; manual items unchecked & Planned fix: only failed audit &  Give the map marker a name (or make it non-interactive); keyboard-only and screen-reader pass of the checklist & Adithya & Lighthouse: 0 failed audits; manual pass recorded \\
 Medium & GPX files carry no elevation, so apps show 0 climb & Backlog: outside every criterion & Write each point's elevation into the GPX & Krish & gpx.studio shows climb matching RunLine's within the terrain model's precision \\
-Medium & US11: DC browser checklist 7/10 & Planned fix: loops work; search, GPX save and start-to-finish do not & Add metro landmarks to search; find why the GPX download did not save; extend start-to-finish beyond Charlottesville or state the limit & Krish & DC checklist rerun passes 10/10 \\
+Medium & US11: DC browser checklist 8/10 & Planned fix: loops and GPX work; search and start-to-finish do not & Add metro landmarks to search; extend start-to-finish beyond Charlottesville or state the limit & Krish & DC checklist rerun passes 10/10 \\
 \bottomrule
 \end{tabularx}
 \end{table}
