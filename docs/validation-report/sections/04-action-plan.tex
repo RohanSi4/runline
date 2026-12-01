@@ -1,11 +1,11 @@
 \section{Analysis \& Action Plan}
 \label{sec:analysis}
 
-Nine of the eleven criteria are met (Table~\ref{tab:matrix}): US4 and US6
-only after the fixes of 18 November, and US7 and US8 once members ran the
-manual checks on 30 November. Two are partly met because a manual step the
-proposal specifies has not been recorded: the team's ten-case nearby-start
-check (US9) and a browser test in an additional area (US11). Their scripted parts all pass. This
+Ten of the eleven criteria are met (Table~\ref{tab:matrix}): US4 and US6
+only after the fixes of 18 November, and US7, US8 and US9 once members ran the
+manual checks on 30 November. US11 is partly met because a manual step the
+proposal specifies has not been recorded: a browser test in an additional
+area. Its scripted part passes. This
 section records how we ranked what validation found and what we decided for
 each finding.
 
@@ -88,7 +88,7 @@ Several limits qualify every conclusion above.
 Priority & Finding & Decision & Action & Owner & How we verify \\
 \midrule
 Low & US11: no browser test in an additional area & Planned & Run the browser checklist once in Washington, DC & Krish & Checklist passes with no blocking error \\
-Low & US9: manual check the proposal specifies not recorded & Planned & The team checks the ten nearby-start cases by hand & All three & Recorded in Appendix~\ref{app:checklists} \\
+Low & US9: manual check the proposal specifies not recorded & Completed 30 Nov & The team checked the ten nearby-start cases by hand & All three & 10/10 cases pass (Appendix~\ref{app:checklists}) \\
 Low & Search for ``Rotunda'' does not offer the landmark (checklist step 1) & Planned fix: picking a street still works & Rank named landmarks above streets that share the name in place search & Krish & Step 1 passes on rerun \\
 Low & Start-to-finish card shows a score of about 5,000 & Planned fix: confusing, not blocking & Show a comparable score, or none, for start-to-finish routes & Rohan & Step 10 card shows a score on the loop scale \\
 Low & Metros use graphs without crosswalk signals & Deferred: needs a cluster rebuild; metros are a preview & Rebuild with the signal-preserving builder in the cluster batches (\texttt{b2} and \texttt{b4} already use it) & Krish & Signal-node counts and benchmark per metro \\

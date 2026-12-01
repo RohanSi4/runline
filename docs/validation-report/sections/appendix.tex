@@ -21,7 +21,7 @@ US5 & Route benchmark & \texttt{acceptance.py} paired surfaces & Table~\ref{tab:
 US6 & Route benchmark & \texttt{acceptance.py} paired elevation & \S3.3, Appendix~\ref{app:results} & \pass & Fixed; rerun 90.6\% \\
 US7 & Benchmark; manual & \texttt{acceptance.py} + \texttt{xmllint}; gpx.studio import (Krish) & \S3.4, Figure~\ref{fig:gpx} & \pass & GPX elevation \\
 US8 & Manual; automated & Browser checklist; Node tests & \S3.6, Appendix~\ref{app:checklists} & \pass & Landmark search; hilly notice \\
-US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases & \S3.6 & \partmet & Team's manual ten-case check \\
+US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases; team's manual check & \S3.6 & \pass & Drive-distance estimate \\
 US10 & Benchmark; deployed & \texttt{acceptance.py}; \texttt{validate\_deployed.py} & Table~\ref{tab:latency}, \S3.5--3.6 & \pass & Faster first requests in new cities \\
 US11 & Deployed validation & \texttt{validate\_deployed.py} metro smoke & \S3.6 & \partmet & Browser test in a metro; rebuild older graphs \\
 Privacy & Code review; tests & Privacy and log tests & \S2.7, \S3.7 & \pass & Logs fixed \\
@@ -124,6 +124,27 @@ Distance & Application & Track appears & Within 2\% of RunLine & Start meets fin
 \noindent An AI browser agent ran the same import on 21 November
 (Figure~\ref{fig:gpx}) with the same outcome; gpx.studio showed 0\,m of climb
 for every file.
+
+\subsection{US9 nearby starts}
+Ten cases at 5 miles, mixed surface, balanced elevation: for each start and
+maximum drive, record whether every alternative start lies within the drive
+radius, whether each card shows a score, and whether the drive distance is
+shown. Recorded 30 November 2026 by Krish in a laptop browser; Adithya and
+Rohan ran the same cases and reported the same results.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y l l l@{}}
+\toprule
+\# & Start, maximum drive & In radius & Score shown & Drive shown \\
+\midrule
+1--2 & Rotunda Drive, 1 and 3 mi & Yes, Yes & Yes, Yes & Yes, Yes \\
+3--4 & East Main Street, 1 and 5 mi & Yes, Yes & Yes, Yes & Yes, Yes \\
+5--6 & McIntire Park, 3 and 5 mi & Yes, Yes & Yes, Yes & Yes, Yes \\
+7--8 & Court Square Park, 1 and 3 mi & Yes, Yes & Yes, Yes & Yes, Yes \\
+9--10 & The Lawn, 3 and 5 mi & Yes, Yes & Yes, Yes & Yes, Yes \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 \subsection{Route review}
 Each member independently marks twelve routes: (1)~continuous; (2)~no
