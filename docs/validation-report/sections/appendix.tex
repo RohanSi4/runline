@@ -19,11 +19,11 @@ US3 & Benchmark; crossing audit & \texttt{acceptance.py} baseline; \texttt{audit
 US4 & Deployed validation & \texttt{validate\_deployed.py}, \texttt{ui\_display\_check.mjs} & \S3.6, Figure~\ref{fig:app} & \pass & Fixed; tests assert fields \\
 US5 & Route benchmark & \texttt{acceptance.py} paired surfaces & Table~\ref{tab:matrix}, \S3.3 & \pass & None \\
 US6 & Route benchmark & \texttt{acceptance.py} paired elevation & \S3.3, Appendix~\ref{app:results} & \pass & Fixed; rerun 90.6\% \\
-US7 & Benchmark; manual & \texttt{acceptance.py} + \texttt{xmllint}; gpx.studio import (agent) & \S3.4, Figure~\ref{fig:gpx} & \partmet & Member's manual import; GPX elevation \\
+US7 & Benchmark; manual & \texttt{acceptance.py} + \texttt{xmllint}; gpx.studio import (Krish) & \S3.4, Figure~\ref{fig:gpx} & \pass & GPX elevation \\
 US8 & Manual; automated & Browser checklist; Node tests & \S3.6, Appendix~\ref{app:checklists} & \pass & Landmark search; hilly notice \\
-US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases & \S3.6 & \partmet & Team's manual ten-case check \\
+US9 & Deployed validation & \texttt{validate\_deployed.py}, ten cases; team's manual check & \S3.6 & \pass & Drive-distance estimate \\
 US10 & Benchmark; deployed & \texttt{acceptance.py}; \texttt{validate\_deployed.py} & Table~\ref{tab:latency}, \S3.5--3.6 & \pass & Faster first requests in new cities \\
-US11 & Deployed validation & \texttt{validate\_deployed.py} metro smoke & \S3.6 & \partmet & Browser test in a metro; rebuild older graphs \\
+US11 & Deployed validation & \texttt{validate\_deployed.py} metro smoke; DC checklist & \S3.6 & \partmet & DC search, start-to-finish; rebuild older graphs \\
 Privacy & Code review; tests & Privacy and log tests & \S2.7, \S3.7 & \pass & Logs fixed \\
 Access. & Automated audit & Lighthouse via PageSpeed Insights & \S3.6 & 96/100 & Name the start pin; manual pass \\
 \bottomrule
@@ -104,22 +104,56 @@ the landmark; picking either moved the start.\normalsize
 For one route at each of 3, 5, 8 and 12 miles, import the file into an outside
 GPX application and record whether the track appears, whether its distance
 is within 2\% of RunLine's, and whether start and finish meet. Recorded
-21 November 2026 by an AI browser agent in Krish's browser at his
-direction (Section~2), using the top production route from
-the Rotunda at each distance.
+30 November 2026 by Krish on his laptop, importing by hand the top
+production route from the Rotunda at each distance (mixed surface, balanced
+elevation), saved from the same response the download button uses.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}l l l l Y@{}}
 \toprule
-Distance & Application & Track appears & Distance within 2\% & Start meets finish; notes \\
+Distance & Application & Track appears & Within 2\% of RunLine & Start meets finish \\
 \midrule
-3 mi & gpx.studio & Yes & Yes (5.05\,km; RunLine 3.138 mi) & Yes; 0\,m climb shown \\
-5 mi & gpx.studio & Yes & Yes (8.34\,km; RunLine 5.184 mi) & Yes; 0\,m climb shown \\
-8 mi & gpx.studio & Yes & Yes (12.90\,km; RunLine 8.014 mi) & Yes; 0\,m climb shown \\
-12 mi & gpx.studio & Yes & Yes (19.48\,km; RunLine 12.107 mi) & Yes; 0\,m climb shown \\
+3 mi & gpx.studio & Yes & Yes (RunLine 3.03 mi) & Yes \\
+5 mi & gpx.studio & Yes & Yes (RunLine 5.05 mi) & Yes \\
+8 mi & gpx.studio & Yes & Yes (RunLine 8.06 mi) & Yes \\
+12 mi & gpx.studio & Yes & Yes (RunLine 11.96 mi) & Yes \\
 \bottomrule
 \end{tabularx}
 \end{center}
+
+\noindent An AI browser agent ran the same import on 21 November
+(Figure~\ref{fig:gpx}) with the same outcome; gpx.studio showed 0\,m of climb
+for every file.
+
+\subsection{US11 browser checklist in Washington, DC}
+The ten steps of the US8 checklist with DC starts (step 1: ``National
+Mall''; step 10: the Capitol to the Lincoln Memorial). Run by hand on
+30 November 2026 by Krish in a laptop browser.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}r c Y@{}}
+\toprule
+\# & Result & Note \\
+\midrule
+1 & F & ``National Mall'' and ``Lincoln Memorial'' gave no suggestions; the typed address still placed the pin in DC \\
+2--4 & P, P, P & Map click moved the start; three loops at 5 miles with no error; cards highlight their route \\
+5 & P & Trail changed the results (top route 96\% to 100\% trail) \\
+6 & P & Hilly raised the top route's climb from 431 to 486\,ft \\
+7 & P & File saved (confirmed on a second check) \\
+8--9 & P, P & Distance 0 rejected with a message; a start at Luray Caverns named the supported areas \\
+10 & F & No route; the app lists Charlottesville as the only start-to-finish area \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{US9 nearby starts}
+Ten cases at 5 miles, mixed surface, balanced elevation: Rotunda Drive (1 and
+3 mile maximum drive), East Main Street (1, 5), McIntire Park (3, 5), Court
+Square Park (1, 3) and The Lawn (3, 5). For each, record whether every
+alternative start lies within the drive radius, whether each card shows a
+score, and whether the drive distance is shown. Recorded 30 November 2026 by
+Krish in a laptop browser: all three answers were yes in all ten cases.
+Adithya and Rohan ran the same cases and reported the same results.
 
 \subsection{Route review}
 Each member independently marks twelve routes: (1)~continuous; (2)~no
