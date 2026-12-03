@@ -34,7 +34,9 @@ Distance-target, hill and drive controls belong to loop mode and are hidden.
 Direct routes run wherever this server holds the map locally: the shipped
 **Charlottesville** graph, and any metro whose tile graphs are present under
 `RUNLINE_METROS_DIR/<run>/tile-graphs`. Both endpoints must fit one map and
-be within 300 m of a mapped walkable node. Pins move to the actual mapped
+be within 300 m of a mapped walkable node. On the public app only
+Charlottesville offers it today: the regional server that holds the metros
+does not list start-to-finish in its `/api/capabilities`. Pins move to the actual mapped
 endpoints; meaningful snapping is reported. Identical, unreachable or
 unsupported endpoints return an explained error.
 
