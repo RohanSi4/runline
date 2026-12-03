@@ -3,7 +3,9 @@
 ## Unified public app
 
 The original URL now uses the combined API: rebuilt Charlottesville locally,
-DC through the existing Oracle regional service. See
+and Washington, DC, New York, Los Angeles, Chicago, Houston, Miami, Atlanta,
+Boston and Phoenix through the existing Oracle regional service.
+Start-to-finish routes are offered in Charlottesville only. See
 [unified-deployment.md](unified-deployment.md) for deployment/rollback and
 [presentation-script.md](presentation-script.md) for the click-through.
 Redeploy the capstone backend with `scripts/release_capstone.py`, which

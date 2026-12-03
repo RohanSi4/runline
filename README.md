@@ -14,7 +14,7 @@ existing Oracle regional backend. All use saved routes with live planning
 when none fit. The top 50 US metro areas remain the goal.
 
 **Try it:** [runline-nine.vercel.app](https://runline-nine.vercel.app)
-— rebuilt Charlottesville data and DC in one app.
+— Charlottesville and the nine metro areas above in one app.
 [Alternate URL](https://runline-capstone.vercel.app) · CS 4971
 capstone (Adithya Balasubramaniam, Krish Patel, Rohan Singh)
 
@@ -31,9 +31,10 @@ capstone (Adithya Balasubramaniam, Krish Patel, Rohan Singh)
 4. **Generate routes**, compare the cards, and download the one you like as
    **GPX**.
 
-You can also choose **Start → finish** for a direct route where the map is
-held locally (Charlottesville, and metros with tile graphs on the server), or
-select **Run this route** to record a foreground GPS session on your phone.
+You can also choose **Start → finish** for a direct route (on the public app
+this is Charlottesville only; the regional server that serves the metros does
+not offer it yet), or select **Run this route** to record a foreground GPS
+session on your phone.
 See [phone Run mode](docs/run-mode.md) for controls, coverage and limits.
 
 ## A real example
@@ -81,9 +82,9 @@ score) and `preview.html` (a map to compare them) into `output/rotunda-5/`.
 .venv/bin/python -m pytest -q
 ```
 
-**Coverage when you run it yourself.** Both public URLs serve Charlottesville
-and the DC pilot through the combined backend. Other starts receive a
-coverage error. A local copy can also
+**Coverage when you run it yourself.** Both public URLs serve all ten areas
+through the combined backend; other starts receive a coverage error. A local
+copy serves Charlottesville from the repository graph, and can also
 download OpenStreetMap data for a start elsewhere, which takes from seconds to
 minutes, and caches it under `cache/`. Set `RUNLINE_ALLOW_OSM_DOWNLOAD=0` to
 turn that off.
@@ -197,8 +198,10 @@ loops, the 10 within ±0.25 mi of 5 miles, and the 3 that ranking picks.</sub>
 
 <sub>40 seeded starts × five 3–12 mile distances × three surfaces. Twenty hits
 returned two qualifying routes; other requests plan live. This check skipped
-live timing. The historical paired study on the original graph measured 76 ms
-pooled versus 1.41 s live; see [validation](docs/validation.md) for that study
+live timing. A later fix that retries misses from the connected network and a
+wider ring answers 582 of the same 600 (97%) on the benchmark data; it is
+deployed, but the production check has not been rerun. The historical paired
+study on the original graph measured 76 ms pooled versus 1.41 s live; see [validation](docs/validation.md) for that study
 and [presentation release](docs/presentation-release.md) for the new dataset
 and public deployment checks.</sub>
 
@@ -242,6 +245,32 @@ pool hits without building the graph; see [compact tiles](docs/compact-tiles.md)
 
 `docs/handoff.md` lists the remaining work, and `slurm/README.md` is the
 cluster runbook.
+
+## Validation
+
+The validation report for the course is
+[`docs/validation-report/main.pdf`](docs/validation-report/main.pdf) (LaTeX
+source alongside; build with `tectonic main.tex`). It checks RunLine against
+the eleven acceptance criteria in our proposal using the routing benchmark,
+the deployed-system scripts, the automated tests and manual checklists run by
+the team.
+
+- **10 of 11 criteria met.** US4 (displayed metrics) and US6 (hilly routes
+  climb more than flat) only after the fixes of 18 November; US7 (GPX import), US8 (browser
+  checklist) and US9 (nearby starts) after the team's manual checks on
+  30 November.
+- **US11 (additional areas) partly met.** Every scripted check passes in all
+  six areas tested, but the browser checklist in Washington, DC passed 8 of 10
+  steps: landmark search gave no suggestions, and start-to-finish is
+  Charlottesville-only.
+- **Open findings** are ranked with an owner and a decision in Section 4 of
+  the report. The largest: half of the reviewed precomputed routes visibly
+  double back (3.1–8.8% repeated), the first request in a new city takes
+  4–23 s, and GPX files carry no elevation.
+
+How to rerun each measurement is in Appendix B of the report and in
+[acceptance](docs/acceptance.md), [deployed validation](docs/deployed-validation.md)
+and [validation](docs/validation.md).
 
 ## How it was built
 
