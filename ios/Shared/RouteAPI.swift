@@ -7,9 +7,14 @@ struct RouteAPIError: LocalizedError, Sendable {
 
 /// Client for the public RunLine API. The phone and the watch both use it.
 struct RouteAPI: Sendable {
+    /// The public site, for links people open in a browser.
     static let publicBase = URL(string: "https://runline-nine.vercel.app")!
+    /// The API itself. The site only proxies /api here, and calling it
+    /// directly keeps the apps clear of the site's browser bot checkpoint,
+    /// which a native client cannot pass.
+    static let apiBase = URL(string: "https://runline-capstone.vercel.app")!
 
-    var baseURL: URL = RouteAPI.publicBase
+    var baseURL: URL = RouteAPI.apiBase
     /// Metro tiles on the regional server can take minutes on a cold start.
     var timeout: TimeInterval = 150
 
