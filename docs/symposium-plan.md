@@ -77,7 +77,9 @@ folder of this repo (one Xcode project, iPhone app + watch app).
 
 - Backend freeze from December 12: no deploys after that except a fix to
   something broken, and the current good backend deployment recorded as the
-  rollback target.
+  rollback target. Do not redeploy the backend at all without
+  reading the Vercel `pyproject.toml` trap in [handoff.md](handoff.md)
+  first.
 - A warm-up checklist run 30 minutes before the session: `/api/warm` for the
   demo starts, then the four rehearsed requests, all from pools.
 - A recorded video of a real watch run on Grounds (planned on the phone, sent
