@@ -273,6 +273,18 @@ tests them. Do not purge scratch until the copy verifies.
 - Keep personal starts and addresses in `.private/`, never in tracked output.
 - Keep `requirements.txt` pins exact; rebuild graphs after networkx or
   shapely version changes.
+- **Vercel now installs Python dependencies from `pyproject.toml`, not
+  `requirements.txt`** (build log: "Installing required dependencies from
+  pyproject.toml"). On December 4 that pulled a newer FastAPI whose
+  telemetry crashes in Vercel's runtime, and runline-nine returned 500 on
+  every page for about 50 minutes until #59 pinned `fastapi==0.141.1` there.
+  `pyproject.toml` still has ranges for networkx, scipy and (through osmnx)
+  shapely and numpy, so a backend (`runline-capstone`) redeploy could load
+  the pickled graphs under different versions. Before redeploying the
+  backend, check its build log and pin the runtime packages in
+  `pyproject.toml` to `requirements.txt`. After a `vercel rollback`, new
+  production deployments are not assigned to the domain until one is
+  promoted (`vercel promote <url>`); Hobby can only roll back one step.
 - Do not use the CS cluster's Python module; follow `slurm/setup.sh`.
 - Reuse one SSH connection to avoid portal bans. Do not repeatedly retry
   logins; direct `portalNN` addresses are not reachable.
