@@ -18,7 +18,7 @@ when none fit. The top 50 US metro areas remain the goal.
 [Alternate URL](https://runline-capstone.vercel.app) · CS 4971
 capstone (Adithya Balasubramaniam, Krish Patel, Rohan Singh)
 
-<img src="docs/readme/app.webp" alt="The RunLine app after a 5 mile request from the Rotunda: the form on the left, three route cards of 5.10, 4.95 and 5.08 miles with no traffic signals, and the selected route drawn on the map with a GPX download button" width="100%">
+<img src="docs/readme/app.webp" alt="RunLine shows three loops for a five-mile request from the UVA Rotunda, with the selected 5.18-mile loop highlighted on the map and buttons to record a run or download the GPX" width="100%">
 
 ## How to use it
 
