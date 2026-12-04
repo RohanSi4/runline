@@ -1,0 +1,98 @@
+name: RunLine
+options:
+  bundleIdPrefix: rohansingh
+  deploymentTarget:
+    iOS: "26.0"
+    watchOS: "26.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: 46Q2G4XNBY
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  RunLine:
+    type: application
+    platform: iOS
+    sources:
+      - path: RunLine
+      - path: Shared
+    dependencies:
+      - target: RunLineWatch
+    entitlements:
+      path: RunLine/RunLine.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+    info:
+      path: RunLine/Info.plist
+      properties:
+        CFBundleDisplayName: RunLine
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSLocationWhenInUseUsageDescription: RunLine plans routes from where you are.
+        NSHealthShareUsageDescription: RunLine lets your Apple Watch record runs to Health.
+        NSHealthUpdateUsageDescription: RunLine saves the runs you record on Apple Watch, with their route, to Health.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: rohansingh.runline
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+  RunLineWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: RunLineWatch
+      - path: Shared
+    entitlements:
+      path: RunLineWatch/RunLineWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+    info:
+      path: RunLineWatch/Info.plist
+      properties:
+        CFBundleDisplayName: RunLine
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: rohansingh.runline
+        WKBackgroundModes: [workout-processing]
+        NSLocationWhenInUseUsageDescription: RunLine shows where you are on your route and records it with your run.
+        NSHealthShareUsageDescription: RunLine reads your run's distance and heart rate while you run.
+        NSHealthUpdateUsageDescription: RunLine saves your run, with its route, to Health.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: rohansingh.runline.watchkitapp
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: YES
+  RunLineTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RunLineTests
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: rohansingh.runline.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  RunLine:
+    build:
+      targets:
+        RunLine: all
+        RunLineTests: [test]
+    test:
+      targets: [RunLineTests]
+  RunLineWatch:
+    build:
+      targets:
+        RunLineWatch: all

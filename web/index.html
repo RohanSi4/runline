@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/assets/vendor/leaflet-1.9.4/leaflet.css">
   <link rel="manifest" href="/assets/manifest.webmanifest">
   <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=7">
+  <link rel="stylesheet" href="/assets/styles.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#route-form">Skip to route planner</a>
@@ -146,9 +146,24 @@
         <div class="summary-actions">
           <button id="start-run" type="button" aria-label="Start recording a run on the selected route"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8V4Z"/></svg>Run this route</button>
           <button id="download-gpx" type="button" aria-label="Download selected route as GPX"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/></svg>GPX</button>
+          <button id="share-route" type="button" aria-label="Share the selected route"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m0 0-4 4m4-4 4 4M5 11v10h14V11"/></svg>Share</button>
         </div>
       </div>
 
+      <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title">
+        <form method="dialog">
+          <h2 id="share-title">Open on your phone</h2>
+          <p>Scan to open this exact route. The route travels inside the link; nothing is stored.</p>
+          <canvas id="share-qr" width="264" height="264" role="img" aria-label="QR code for the route link"></canvas>
+          <input id="share-link" type="text" readonly aria-label="Route link">
+          <div class="share-actions">
+            <button id="share-copy" type="button">Copy link</button>
+            <button id="share-native" type="button" hidden>Share…</button>
+            <button value="close">Done</button>
+          </div>
+          <p class="share-status" id="share-status" aria-live="polite"></p>
+        </form>
+      </dialog>
       <section class="run-panel" id="run-panel" aria-labelledby="run-title" hidden>
         <div class="run-panel-heading">
           <div><h2 id="run-title" tabindex="-1">Your run</h2></div>
@@ -171,7 +186,9 @@
     </section>
   </main>
   <script src="/assets/vendor/leaflet-1.9.4/leaflet.js"></script>
+  <script src="/assets/vendor/qrcode-generator-1.4.4/qrcode.js"></script>
+  <script src="/assets/share.js?v=1"></script>
   <script src="/assets/run.js?v=1"></script>
-  <script src="/assets/app.js?v=7"></script>
+  <script src="/assets/app.js?v=8"></script>
 </body>
 </html>
