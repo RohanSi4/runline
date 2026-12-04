@@ -44,4 +44,4 @@ jobs:
         run: python -m pytest -q -rs
 
       - name: Browser logic tests
-        run: node --test tests/web_flow.mjs tests/run_session.mjs
+        run: node --test tests/web_flow.mjs tests/run_session.mjs tests/share_link.mjs

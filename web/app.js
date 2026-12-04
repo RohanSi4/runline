@@ -576,6 +576,8 @@ function errorMessage(detail) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (state.loading || runIsActive()) return;
+  // A new plan replaces a shared route; drop its link from the address bar.
+  if (window.location?.hash && window.history?.replaceState) window.history.replaceState(null, "", window.location.pathname + window.location.search);
   state.loading = true;
   document.body.classList.add("is-generating");
   generateButton.disabled = true;
@@ -652,6 +654,56 @@ document.getElementById("download-gpx").addEventListener("click", () => {
   // Revoke after the browser has started the download, not in the same turn.
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
+
+// Share: the route itself rides in the link (web/share.js), shown as a QR
+// code so a phone can open the exact route straight off this screen.
+const shareTools = window.RunlineShare;
+let sharedLink = "";
+document.getElementById("share-route")?.addEventListener("click", () => {
+  if (runIsActive() || !shareTools) return;
+  const route = state.routes[state.selected];
+  if (!route) return;
+  sharedLink = shareTools.url(route, window.location?.origin || "");
+  document.getElementById("share-link").value = sharedLink;
+  optionalText("share-status", "");
+  setOptionalHidden("share-qr", !shareTools.drawQR(document.getElementById("share-qr"), sharedLink));
+  setOptionalHidden("share-native", typeof navigator.share !== "function");
+  document.getElementById("share-dialog")?.showModal?.();
+});
+document.getElementById("share-copy")?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(sharedLink);
+    optionalText("share-status", "Link copied.");
+  } catch (_error) {
+    document.getElementById("share-link")?.select?.();
+    optionalText("share-status", "Select the link above and copy it.");
+  }
+});
+document.getElementById("share-native")?.addEventListener("click", () => {
+  navigator.share?.({ title: "A RunLine route", url: sharedLink }).catch(() => {});
+});
+
+function openSharedRoute() {
+  const shared = shareTools?.parse(window.location?.hash);
+  if (!shared) return false;
+  const payload = shareTools.payload(shared);
+  if (payload.mode === "point_to_point") {
+    document.getElementById("mode-point-to-point").checked = true;
+    setRouteMode("point_to_point");
+    destinationAddress.value = "Shared route finish";
+  }
+  address.value = "Shared route start";
+  try {
+    renderRoutes(payload, null);
+  } catch (_error) {
+    showStatus("That shared link is damaged. Plan a route instead.", true);
+    return false;
+  }
+  optionalText("route-count", "Shared route");
+  optionalText("request-summary", `${shared.metrics.distance_miles.toFixed(2)} mi · opened from a link`);
+  optionalText("result-context", "");
+  return true;
+}
 
 async function loadCoverage() {
   try {
@@ -814,8 +866,8 @@ if (window.RunlineRun) {
   });
 }
 
-// Show the prefilled start so the map opens with a visible origin.
-setStart(startLatitude, startLongitude, address.value);
+// Open a shared route, or show the prefilled start so the map opens with a visible origin.
+if (!openSharedRoute()) setStart(startLatitude, startLongitude, address.value);
 
 loadCoverage();
 loadPlaces();

@@ -196,6 +196,19 @@ input::placeholder { color: var(--faint); }
 .selected-summary #start-run { flex: 1; width: auto; gap: 8px; min-height: 46px; padding: 0 16px; font-size: 12px; }
 .selected-summary #download-gpx { width: auto; min-width: 87px; gap: 7px; padding: 0 14px; border: 1px solid #53654a; background: #293724; color: var(--ink); font-size: 11px; }
 .selected-summary #download-gpx:hover { background: #3a4b30; }
+.selected-summary #share-route { width: auto; min-width: 87px; gap: 7px; padding: 0 14px; border: 1px solid #53654a; background: #293724; color: var(--ink); font-size: 11px; }
+.selected-summary #share-route:hover { background: #3a4b30; }
+.share-dialog { width: min(360px, calc(100% - 32px)); padding: 24px; border: 1px solid #53694a; border-radius: 18px; background: var(--panel); color: var(--ink); box-shadow: var(--shadow); }
+.share-dialog::backdrop { background: rgb(5 10 7 / 65%); backdrop-filter: blur(4px); }
+.share-dialog h2 { margin: 0; font: 700 22px/1.2 "Manrope", system-ui, sans-serif; letter-spacing: -.03em; }
+.share-dialog p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.share-dialog canvas { display: block; width: 100%; max-width: 264px; height: auto; margin: 18px auto 0; border-radius: 12px; image-rendering: pixelated; }
+.share-dialog input { width: 100%; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); color: var(--muted); font-size: 11px; text-overflow: ellipsis; }
+.share-actions { display: flex; gap: 8px; margin-top: 14px; }
+.share-actions button { flex: 1; min-height: 44px; border: 1px solid #53654a; border-radius: 10px; background: #293724; color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; }
+.share-actions button:first-child { border-color: var(--lime); background: var(--lime); color: #172115; }
+.share-actions button:hover { filter: brightness(1.1); }
+.share-dialog .share-status:empty { display: none; }
 
 .run-panel { position: absolute; z-index: 600; right: 24px; bottom: max(30px, env(safe-area-inset-bottom)); left: 24px; width: min(560px, calc(100% - 48px)); max-height: calc(100dvh - 135px); margin: 0 auto; padding: 23px; overflow-y: auto; border: 1px solid #53694a; border-radius: 18px; background: rgb(20 30 23 / 97%); box-shadow: var(--shadow); backdrop-filter: blur(20px); }
 .run-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; }

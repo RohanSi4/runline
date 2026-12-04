@@ -1,0 +1,618 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03206781326D994389AACE47 /* PlaceSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40BAA7B07707CF01CBC7F45 /* PlaceSearchView.swift */; };
+		1B873C696DC1823DF00846AD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3150AA7639E5B4649529C2CE /* Assets.xcassets */; };
+		220D4C25986923B962E45A2E /* RunLineWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F473BA0063473B208D3C136 /* RunLineWatchApp.swift */; };
+		2EE0F96B0927E97A958E9E87 /* PhoneWatchLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BAD1BCB02898FCC037277B /* PhoneWatchLink.swift */; };
+		367F2ADF30F060E1167311D2 /* RouteGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B534DCE07F280C73EE6082E /* RouteGeometry.swift */; };
+		3773DCB264E2CEABA5E9F6F6 /* RunLineWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = B25888547D0EDF03CDCB3A2F /* RunLineWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		437A39D6312214CFFD319D02 /* RouteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C698A81F6DD31E835D2007D1 /* RouteModels.swift */; };
+		4404EADA85C717002834BB71 /* RunRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB7E382ADCF40C20C313660 /* RunRoute.swift */; };
+		46E85CD3397A5221E09BD46A /* QuickLoopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 543AA13DE8E5ABBB0F734600 /* QuickLoopView.swift */; };
+		4EEC34D5B7D885A4808B1AD9 /* RouteAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CED312C368FCE93E8183ADB /* RouteAPI.swift */; };
+		69B3D292863F4CFF0DF86A26 /* RunRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB7E382ADCF40C20C313660 /* RunRoute.swift */; };
+		715F1E0146D51973CF9654CB /* RouteGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B534DCE07F280C73EE6082E /* RouteGeometry.swift */; };
+		7692D1D635745DD790074BF6 /* RunLineApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70AA0CF728C9F70E2AF09614 /* RunLineApp.swift */; };
+		7A91F7A9898A8F44CA1C4750 /* RunLineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3942DC16B51839C1401DB83B /* RunLineTests.swift */; };
+		7ADBEC561FF84BF2D14BC105 /* LocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27702ACF219064010B3457B8 /* LocationProvider.swift */; };
+		81AB89C25D6624DEA7C00DF4 /* RouteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C698A81F6DD31E835D2007D1 /* RouteModels.swift */; };
+		8BB2565360D30EC9817EFF91 /* PlannerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 213CAEE7FC30648DA8D43B7E /* PlannerModel.swift */; };
+		8D41319D0744E534C51C8EF1 /* WorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33D00D57AAC9E15299A6BDE3 /* WorkoutManager.swift */; };
+		8FE7B91A70AB7AAA0F5F67E7 /* RouteAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CED312C368FCE93E8183ADB /* RouteAPI.swift */; };
+		A039C801A6D9EC65BA861FB9 /* LocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27702ACF219064010B3457B8 /* LocationProvider.swift */; };
+		A8B4396760466A55A1375D9E /* RouteAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CED312C368FCE93E8183ADB /* RouteAPI.swift */; };
+		ADE185B69FE25EEA9F24771D /* RouteGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B534DCE07F280C73EE6082E /* RouteGeometry.swift */; };
+		B49A4FE2E1A325EDAF697F13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB55D611EB04B88E099F3303 /* Assets.xcassets */; };
+		B94C25BBE5766A7C85BFA8CD /* LocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27702ACF219064010B3457B8 /* LocationProvider.swift */; };
+		C47E9ED0840E9F3E9A96CC9F /* WatchViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768718E04CC424163E58F291 /* WatchViews.swift */; };
+		CD325340DB747424AA941AA6 /* WatchRouteStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D05E98150EAB721C23D553B /* WatchRouteStore.swift */; };
+		E85B67104E7A6FAA86833378 /* RouteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C698A81F6DD31E835D2007D1 /* RouteModels.swift */; };
+		ED2F140E2C18BC0AD2D9F928 /* RunRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB7E382ADCF40C20C313660 /* RunRoute.swift */; };
+		ED64347C4FFF1F8A368E30B0 /* PlannerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C18520EDD811852B595DBB5A /* PlannerSheet.swift */; };
+		ED6B0E8EA18799703CAFBFBB /* PlannerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3962A9C8146175B2962605A7 /* PlannerScreen.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		950B7E088346DB5CA3C3D265 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00F84D434A416B97AC91D6CE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1CA83E195DC23C4274788A86;
+			remoteInfo = RunLineWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6C9BC2090C62C760026DAFCD /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				3773DCB264E2CEABA5E9F6F6 /* RunLineWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0111C2632FB1F85C4A372940 /* RunLineWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RunLineWatch.entitlements; sourceTree = "<group>"; };
+		1CED312C368FCE93E8183ADB /* RouteAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteAPI.swift; sourceTree = "<group>"; };
+		213CAEE7FC30648DA8D43B7E /* PlannerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerModel.swift; sourceTree = "<group>"; };
+		27702ACF219064010B3457B8 /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
+		2B534DCE07F280C73EE6082E /* RouteGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteGeometry.swift; sourceTree = "<group>"; };
+		3150AA7639E5B4649529C2CE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		33D00D57AAC9E15299A6BDE3 /* WorkoutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutManager.swift; sourceTree = "<group>"; };
+		3942DC16B51839C1401DB83B /* RunLineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunLineTests.swift; sourceTree = "<group>"; };
+		3962A9C8146175B2962605A7 /* PlannerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerScreen.swift; sourceTree = "<group>"; };
+		3F473BA0063473B208D3C136 /* RunLineWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunLineWatchApp.swift; sourceTree = "<group>"; };
+		47BEB433BAC5A2D2D976FE5B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4BB7E382ADCF40C20C313660 /* RunRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunRoute.swift; sourceTree = "<group>"; };
+		4D05E98150EAB721C23D553B /* WatchRouteStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRouteStore.swift; sourceTree = "<group>"; };
+		543AA13DE8E5ABBB0F734600 /* QuickLoopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLoopView.swift; sourceTree = "<group>"; };
+		6CA856CE98E34D8F064D56D4 /* RunLineTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RunLineTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		70AA0CF728C9F70E2AF09614 /* RunLineApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunLineApp.swift; sourceTree = "<group>"; };
+		768718E04CC424163E58F291 /* WatchViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchViews.swift; sourceTree = "<group>"; };
+		A23843525B1EDDE88117D793 /* RunLine.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RunLine.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A25D9E6F8C0376606E7B75FE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AB55D611EB04B88E099F3303 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B25888547D0EDF03CDCB3A2F /* RunLineWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RunLineWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2BAD1BCB02898FCC037277B /* PhoneWatchLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneWatchLink.swift; sourceTree = "<group>"; };
+		BE6D57FCF3CF2DFCA35EF59C /* RunLine.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RunLine.entitlements; sourceTree = "<group>"; };
+		C18520EDD811852B595DBB5A /* PlannerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerSheet.swift; sourceTree = "<group>"; };
+		C40BAA7B07707CF01CBC7F45 /* PlaceSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceSearchView.swift; sourceTree = "<group>"; };
+		C698A81F6DD31E835D2007D1 /* RouteModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteModels.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0F05D285978BAA409403849D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				27702ACF219064010B3457B8 /* LocationProvider.swift */,
+				1CED312C368FCE93E8183ADB /* RouteAPI.swift */,
+				2B534DCE07F280C73EE6082E /* RouteGeometry.swift */,
+				C698A81F6DD31E835D2007D1 /* RouteModels.swift */,
+				4BB7E382ADCF40C20C313660 /* RunRoute.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		0FA0B05D59A31F0D4078CCA7 /* RunLine */ = {
+			isa = PBXGroup;
+			children = (
+				3150AA7639E5B4649529C2CE /* Assets.xcassets */,
+				47BEB433BAC5A2D2D976FE5B /* Info.plist */,
+				B2BAD1BCB02898FCC037277B /* PhoneWatchLink.swift */,
+				C40BAA7B07707CF01CBC7F45 /* PlaceSearchView.swift */,
+				213CAEE7FC30648DA8D43B7E /* PlannerModel.swift */,
+				3962A9C8146175B2962605A7 /* PlannerScreen.swift */,
+				C18520EDD811852B595DBB5A /* PlannerSheet.swift */,
+				BE6D57FCF3CF2DFCA35EF59C /* RunLine.entitlements */,
+				70AA0CF728C9F70E2AF09614 /* RunLineApp.swift */,
+			);
+			path = RunLine;
+			sourceTree = "<group>";
+		};
+		2AF91D2BDA80250FC80EBA8A = {
+			isa = PBXGroup;
+			children = (
+				0FA0B05D59A31F0D4078CCA7 /* RunLine */,
+				FDDA1C6C8F6B98A7AAAFFC25 /* RunLineTests */,
+				6986825B5A75FADED04C13E1 /* RunLineWatch */,
+				0F05D285978BAA409403849D /* Shared */,
+				D368C89EA9E2C3A9FA546D1D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6986825B5A75FADED04C13E1 /* RunLineWatch */ = {
+			isa = PBXGroup;
+			children = (
+				AB55D611EB04B88E099F3303 /* Assets.xcassets */,
+				A25D9E6F8C0376606E7B75FE /* Info.plist */,
+				543AA13DE8E5ABBB0F734600 /* QuickLoopView.swift */,
+				0111C2632FB1F85C4A372940 /* RunLineWatch.entitlements */,
+				3F473BA0063473B208D3C136 /* RunLineWatchApp.swift */,
+				4D05E98150EAB721C23D553B /* WatchRouteStore.swift */,
+				768718E04CC424163E58F291 /* WatchViews.swift */,
+				33D00D57AAC9E15299A6BDE3 /* WorkoutManager.swift */,
+			);
+			path = RunLineWatch;
+			sourceTree = "<group>";
+		};
+		D368C89EA9E2C3A9FA546D1D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A23843525B1EDDE88117D793 /* RunLine.app */,
+				6CA856CE98E34D8F064D56D4 /* RunLineTests.xctest */,
+				B25888547D0EDF03CDCB3A2F /* RunLineWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FDDA1C6C8F6B98A7AAAFFC25 /* RunLineTests */ = {
+			isa = PBXGroup;
+			children = (
+				3942DC16B51839C1401DB83B /* RunLineTests.swift */,
+			);
+			path = RunLineTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1CA83E195DC23C4274788A86 /* RunLineWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2129CD2F38F51C582944F861 /* Build configuration list for PBXNativeTarget "RunLineWatch" */;
+			buildPhases = (
+				2640A824126C4474F7C84F32 /* Sources */,
+				B4F29D6CE660CD7594A776A1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RunLineWatch;
+			packageProductDependencies = (
+			);
+			productName = RunLineWatch;
+			productReference = B25888547D0EDF03CDCB3A2F /* RunLineWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7C0B64CA38629912BB3C34AA /* RunLineTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E2A1AAB010FE636828FA21FE /* Build configuration list for PBXNativeTarget "RunLineTests" */;
+			buildPhases = (
+				BF5CDE6B662544543E726F64 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RunLineTests;
+			packageProductDependencies = (
+			);
+			productName = RunLineTests;
+			productReference = 6CA856CE98E34D8F064D56D4 /* RunLineTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C8CF21ED45BF16F4C06866B1 /* RunLine */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 99BC1B68787D28DCC7628025 /* Build configuration list for PBXNativeTarget "RunLine" */;
+			buildPhases = (
+				9E5B2A1F16565538529AB80B /* Sources */,
+				A51B797CA30CEB80E126D743 /* Resources */,
+				6C9BC2090C62C760026DAFCD /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A9767B4C6EA528923C8BBDCC /* PBXTargetDependency */,
+			);
+			name = RunLine;
+			packageProductDependencies = (
+			);
+			productName = RunLine;
+			productReference = A23843525B1EDDE88117D793 /* RunLine.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		00F84D434A416B97AC91D6CE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1CA83E195DC23C4274788A86 = {
+						DevelopmentTeam = 46Q2G4XNBY;
+						ProvisioningStyle = Automatic;
+					};
+					7C0B64CA38629912BB3C34AA = {
+						DevelopmentTeam = 46Q2G4XNBY;
+						ProvisioningStyle = Automatic;
+					};
+					C8CF21ED45BF16F4C06866B1 = {
+						DevelopmentTeam = 46Q2G4XNBY;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = CFD084C0AC9B7ED4EEB9E410 /* Build configuration list for PBXProject "RunLine" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2AF91D2BDA80250FC80EBA8A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D368C89EA9E2C3A9FA546D1D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C8CF21ED45BF16F4C06866B1 /* RunLine */,
+				1CA83E195DC23C4274788A86 /* RunLineWatch */,
+				7C0B64CA38629912BB3C34AA /* RunLineTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A51B797CA30CEB80E126D743 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B873C696DC1823DF00846AD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B4F29D6CE660CD7594A776A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B49A4FE2E1A325EDAF697F13 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2640A824126C4474F7C84F32 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A039C801A6D9EC65BA861FB9 /* LocationProvider.swift in Sources */,
+				46E85CD3397A5221E09BD46A /* QuickLoopView.swift in Sources */,
+				8FE7B91A70AB7AAA0F5F67E7 /* RouteAPI.swift in Sources */,
+				715F1E0146D51973CF9654CB /* RouteGeometry.swift in Sources */,
+				437A39D6312214CFFD319D02 /* RouteModels.swift in Sources */,
+				220D4C25986923B962E45A2E /* RunLineWatchApp.swift in Sources */,
+				4404EADA85C717002834BB71 /* RunRoute.swift in Sources */,
+				CD325340DB747424AA941AA6 /* WatchRouteStore.swift in Sources */,
+				C47E9ED0840E9F3E9A96CC9F /* WatchViews.swift in Sources */,
+				8D41319D0744E534C51C8EF1 /* WorkoutManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E5B2A1F16565538529AB80B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7ADBEC561FF84BF2D14BC105 /* LocationProvider.swift in Sources */,
+				2EE0F96B0927E97A958E9E87 /* PhoneWatchLink.swift in Sources */,
+				03206781326D994389AACE47 /* PlaceSearchView.swift in Sources */,
+				8BB2565360D30EC9817EFF91 /* PlannerModel.swift in Sources */,
+				ED6B0E8EA18799703CAFBFBB /* PlannerScreen.swift in Sources */,
+				ED64347C4FFF1F8A368E30B0 /* PlannerSheet.swift in Sources */,
+				A8B4396760466A55A1375D9E /* RouteAPI.swift in Sources */,
+				ADE185B69FE25EEA9F24771D /* RouteGeometry.swift in Sources */,
+				81AB89C25D6624DEA7C00DF4 /* RouteModels.swift in Sources */,
+				7692D1D635745DD790074BF6 /* RunLineApp.swift in Sources */,
+				ED2F140E2C18BC0AD2D9F928 /* RunRoute.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF5CDE6B662544543E726F64 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B94C25BBE5766A7C85BFA8CD /* LocationProvider.swift in Sources */,
+				4EEC34D5B7D885A4808B1AD9 /* RouteAPI.swift in Sources */,
+				367F2ADF30F060E1167311D2 /* RouteGeometry.swift in Sources */,
+				E85B67104E7A6FAA86833378 /* RouteModels.swift in Sources */,
+				7A91F7A9898A8F44CA1C4750 /* RunLineTests.swift in Sources */,
+				69B3D292863F4CFF0DF86A26 /* RunRoute.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A9767B4C6EA528923C8BBDCC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1CA83E195DC23C4274788A86 /* RunLineWatch */;
+			targetProxy = 950B7E088346DB5CA3C3D265 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0B02A20D36349FDE93BCBA93 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RunLineWatch/RunLineWatch.entitlements;
+				INFOPLIST_FILE = RunLineWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = rohansingh.runline.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		0EE68F8B39644B63BA575371 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = rohansingh.runline.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		54EE98E7A609A5C02667A265 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = rohansingh.runline.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6ADF44EF72ECF242FAAC1055 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RunLine/RunLine.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = RunLine/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = rohansingh.runline;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		D210931F0F3A7DFDA38D4E59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 46Q2G4XNBY;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		D92EECFA0837B241D6693FFE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RunLine/RunLine.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = RunLine/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = rohansingh.runline;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E3BDEE8A119965556C339BB9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 46Q2G4XNBY;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		F3437B5D3DFFD19096774733 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RunLineWatch/RunLineWatch.entitlements;
+				INFOPLIST_FILE = RunLineWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = rohansingh.runline.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2129CD2F38F51C582944F861 /* Build configuration list for PBXNativeTarget "RunLineWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F3437B5D3DFFD19096774733 /* Debug */,
+				0B02A20D36349FDE93BCBA93 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		99BC1B68787D28DCC7628025 /* Build configuration list for PBXNativeTarget "RunLine" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D92EECFA0837B241D6693FFE /* Debug */,
+				6ADF44EF72ECF242FAAC1055 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CFD084C0AC9B7ED4EEB9E410 /* Build configuration list for PBXProject "RunLine" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D210931F0F3A7DFDA38D4E59 /* Debug */,
+				E3BDEE8A119965556C339BB9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E2A1AAB010FE636828FA21FE /* Build configuration list for PBXNativeTarget "RunLineTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				54EE98E7A609A5C02667A265 /* Debug */,
+				0EE68F8B39644B63BA575371 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 00F84D434A416B97AC91D6CE /* Project object */;
+}
