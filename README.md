@@ -14,13 +14,42 @@ existing Oracle regional backend. All use saved routes with live planning
 when none fit. The top 50 US metro areas remain the goal.
 
 **Try it:** [runline-nine.vercel.app](https://runline-nine.vercel.app)
-— Charlottesville and the nine metro areas above in one app.
-[Alternate URL](https://runline-capstone.vercel.app) · CS 4971
-capstone (Adithya Balasubramaniam, Krish Patel, Rohan Singh)
+— Charlottesville and the nine metro areas above in one app. No account needed.
+
+CS 4971 capstone, Team Orange 03 · [Team](#team) · [Builds](#builds) ·
+[Installation](#installation) · [Test accounts](#test-accounts) ·
+[Usage](#how-to-use-it) · [Sources](#sources)
+
+## Team
+
+| Name | Computing ID |
+|---|---|
+| Adithya Balasubramaniam | rfb3mg |
+| Krish Patel | vaq5gp |
+| Rohan Singh | psw2uw |
+
+## Builds
+
+| Build | Where |
+|---|---|
+| Website (main URL) | [runline-nine.vercel.app](https://runline-nine.vercel.app) |
+| Website (alternate URL, same app) | [runline-capstone.vercel.app](https://runline-capstone.vercel.app) |
+| Validation report (PDF) | [`docs/validation-report/main.pdf`](docs/validation-report/main.pdf) |
+| iPhone and Apple Watch app | Source in [`ios/`](ios/); built and installed from Xcode (see [iPhone and Apple Watch](#iphone-and-apple-watch)). There is no App Store or TestFlight build. |
+| Command-line planner | Installed with the Python package (see [Installation](#installation)) |
+
+## Test accounts
+
+None are needed. RunLine has no sign-in: open the website and plan a route.
+Your browser or phone will ask for location permission only if you use
+**My location** or **Run this route**, and the iPhone app asks for Health
+access only to save a finished watch run.
 
 <img src="docs/readme/app.webp" alt="RunLine shows three loops for a five-mile request from the UVA Rotunda, with the selected 5.18-mile loop highlighted on the map and buttons to record a run or download the GPX" width="100%">
 
 ## How to use it
+
+On the website:
 
 1. **Pick a start.** Type a street or place, click the map, or use your
    location.
@@ -37,6 +66,11 @@ not offer it yet), or select **Run this route** to record a foreground GPS
 session on your phone.
 See [phone Run mode](docs/run-mode.md) for controls, coverage and limits.
 
+On iPhone, plan a loop or a start → finish route from your location, a map
+tap or a search, then **Send to Watch**, **Share** or export **GPX**. On the
+Apple Watch, run a route sent from the phone or choose **Loop from here**;
+the finished run is saved to Health.
+
 ## A real example
 
 <img src="docs/readme/real-loops.svg" alt="The three loops RunLine returns for 5 miles from the Charlottesville map centre, 5.06, 4.98 and 5.12 miles, with a start and finish marker and a scale bar" width="100%">
@@ -44,7 +78,9 @@ See [phone Run mode](docs/run-mode.md) for controls, coverage and limits.
 <sub>Actual output for a 5 mile request from the Charlottesville map centre.
 All three routes start and finish at the marker.</sub>
 
-## Run it locally
+## Installation
+
+The website needs no installation. To run RunLine yourself:
 
 You need **Git** and **Python 3.11 or newer**.
 
@@ -88,6 +124,21 @@ copy serves Charlottesville from the repository graph, and can also
 download OpenStreetMap data for a start elsewhere, which takes from seconds to
 minutes, and caches it under `cache/`. Set `RUNLINE_ALLOW_OSM_DOWNLOAD=0` to
 turn that off.
+
+### iPhone and Apple Watch
+
+You need a Mac with Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
+
+```bash
+brew install xcodegen
+cd ios
+xcodegen generate
+open RunLine.xcodeproj
+```
+
+Pick the `RunLine` scheme and your iPhone, set your own signing team, and
+Run; the watch app installs with it. [`ios/README.md`](ios/README.md) covers
+signing, Developer Mode and tests.
 
 ## How routing works
 
@@ -293,3 +344,56 @@ Traffic signals and surfaces are only as complete as OpenStreetMap's tags,
 and the 90 m elevation data describes terrain, not curbs. Check a route
 before you run it. Map data © OpenStreetMap contributors (ODbL); elevation
 © Copernicus DEM GLO-90.
+
+## Sources
+
+**Data**
+
+- Streets, paths, traffic signals, surfaces, place search and map tiles:
+  [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL),
+  through the [Nominatim](https://nominatim.org) search service and the
+  standard tile server; the US extract from
+  [Geofabrik](https://download.geofabrik.de).
+- Elevation: [Copernicus DEM GLO-90](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)
+  (ESA and Airbus).
+- Metro boundaries and populations: US Census Bureau 2020 urban areas
+  (TIGER/Line) and the 2020 Census Data API.
+
+**Software and services**
+
+- Python: FastAPI, Uvicorn, NetworkX, OSMnx, NumPy, SciPy, Shapely,
+  GeoPandas, pyosmium, Rasterio, Requests, pytest.
+- Web: [Leaflet](https://leafletjs.com) 1.9.4 and qrcode-generator 1.4.4.
+- iPhone and Watch: SwiftUI, MapKit, Core Location, HealthKit,
+  WatchConnectivity, XcodeGen.
+- Hosting and compute: Vercel, an Oracle Cloud VM, and the UVA CS SLURM
+  cluster for precomputing routes. [gpx.studio](https://gpx.studio) was used
+  to check GPX imports.
+
+**References** (cited in the validation report)
+
+- Boeing, G. (2017). OSMnx: New methods for acquiring, constructing,
+  analyzing, and visualizing complex street networks. *Computers, Environment
+  and Urban Systems*, 65, 126–139.
+- Hagberg, A., Schult, D. and Swart, P. (2008). Exploring network structure,
+  dynamics, and function using NetworkX. *Proceedings of SciPy 2008*, 11–15.
+- Dijkstra, E. W. (1959). A note on two problems in connexion with graphs.
+  *Numerische Mathematik*, 1, 269–271.
+- Polsby, D. and Popper, R. (1991). The third criterion: compactness as a
+  procedural safeguard against partisan gerrymandering. *Yale Law & Policy
+  Review*, 9(2), 301–353.
+- TopoGrafix. GPX 1.1 Schema Documentation (2004).
+- Cáceres, M. and Grant, R. (eds.) (2026). Geolocation. W3C Candidate
+  Recommendation Draft, 5 November 2026.
+
+**Generative AI**
+
+- **Claude** (Anthropic), through Claude Code (Claude Opus 5 and 5.5): code,
+  tests, documentation and analysis scripts throughout the project, and help
+  drafting and checking the validation report. Commits it contributed to
+  carry a `Co-Authored-By: Claude` line.
+- **OpenAI Codex**: code on the branches named `codex/…` (the unified app,
+  the interface refresh, the run and destination modes, the planner
+  simplification and presentation preparation).
+
+The team reviewed, tested and is responsible for all AI-assisted work.
